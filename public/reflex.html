@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reflex — your private, local personal assistant</title>
+  <meta name="description" content="Reflex is a private, fully-local personal assistant that lives in Telegram — on your own machine, in your own private space. Voice notes, vault, memory, reminders, Gmail & Calendar with your approval." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Reflex — your private, local personal assistant" />
+  <meta property="og:description" content="A personal assistant that lives in your Telegram, runs on your own machine, and remembers what matters." />
+  <meta property="og:url" content="https://machbar.tech/reflex.html" />
+  <meta name="theme-color" content="#2D4A3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%232D4A3E'/%3E%3Cpath d='M8 26c4-8 8-8 12 0s8 8 12 0' stroke='%23E8734A' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --forest: #2D4A3E; --forest-dark: #1B2C25; --forest-light: #3E6655;
+      --sage: #E8F0E6; --sage-light: #F2F7F1; --surface: #FAFCFA;
+      --cream: #F5F0E8; --coral: #E8734A; --mint: #7FB99B; --charcoal: #2C3E2D; --muted: #5A7A5C;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+           color: var(--charcoal); background: var(--surface); line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 18px 0; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; font-size: 1.05rem; text-decoration: none; color: var(--forest); }
+    .brand svg { width: 30px; height: 30px; }
+    nav a { text-decoration: none; color: var(--forest); font-size: .92rem; margin-left: 18px; opacity: .85; }
+    nav a:hover { opacity: 1; text-decoration: underline; }
+    .hero { background: linear-gradient(160deg, var(--sage-light) 0%, var(--sage) 45%, var(--cream) 100%);
+            border-bottom: 1px solid #dfe8dd; }
+    .hero .wrap { padding-top: 56px; padding-bottom: 64px; }
+    .eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+               color: var(--forest-light); background: #fff; border: 1px solid #cfe0cd; padding: 4px 12px; border-radius: 999px; }
+    h1 { font-size: clamp(2.1rem, 5.5vw, 3.3rem); line-height: 1.1; letter-spacing: -.02em; margin: 18px 0 14px; color: var(--forest-dark); }
+    h1 .grad { color: var(--coral); }
+    .lead { font-size: 1.12rem; max-width: 620px; color: #33473a; margin: 0 0 26px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn { display: inline-block; text-decoration: none; font-weight: 700; border-radius: 12px; padding: 12px 20px; font-size: .98rem; }
+    .btn-primary { background: var(--forest); color: #fff; }
+    .btn-primary:hover { background: var(--forest-dark); }
+    .btn-ghost { border: 1.5px solid var(--forest); color: var(--forest); background: transparent; }
+    .btn-ghost:hover { background: #fff; }
+    .note { font-size: .85rem; color: var(--muted); margin-top: 14px; }
+    section { padding: 56px 0; }
+    h2 { font-size: clamp(1.4rem, 3.4vw, 1.9rem); letter-spacing: -.01em; color: var(--forest-dark); margin: 0 0 10px; }
+    .sub { color: var(--muted); margin: 0 0 28px; max-width: 640px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: #fff; border: 1px solid #e2ebe0; border-radius: 16px; padding: 20px 20px 18px; }
+    .card .ico { font-size: 1.45rem; line-height: 1; }
+    .card h3 { margin: 12px 0 6px; font-size: 1.02rem; color: var(--forest-dark); }
+    .card p { margin: 0; font-size: .92rem; color: #44584a; }
+    .alt { background: var(--sage-light); border-top: 1px solid #dfe8dd; border-bottom: 1px solid #dfe8dd; }
+    .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .steps li { position: relative; padding: 16px 18px 16px 58px; background: #fff; border: 1px solid #e2ebe0; border-radius: 14px; font-size: .95rem; }
+    .steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 16px; top: 15px;
+      width: 28px; height: 28px; border-radius: 50%; background: var(--forest); color: #fff; font-weight: 800; font-size: .85rem;
+      display: flex; align-items: center; justify-content: center; }
+    .steps b { color: var(--forest-dark); }
+    .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .panel { background: #fff; border: 1px solid #e2ebe0; border-radius: 16px; padding: 22px; }
+    .panel h3 { margin: 0 0 8px; color: var(--forest-dark); }
+    ul.checks { list-style: none; padding: 0; margin: 0; }
+    ul.checks li { padding-left: 26px; position: relative; margin-bottom: 8px; font-size: .93rem; }
+    ul.checks li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--forest-light); font-weight: 800; }
+    footer { border-top: 1px solid #dfe8dd; padding: 26px 0 40px; font-size: .88rem; color: var(--muted); }
+    footer a { color: var(--forest); }
+    @media (max-width: 560px) { nav a { margin-left: 12px; font-size: .85rem; } .hero .wrap { padding-top: 36px; padding-bottom: 44px; } }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="wrap">
+      <header>
+        <a class="brand" href="/reflex.html">
+          <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2D4A3E"/><path d="M8 26c4-8 8-8 12 0s8 8 12 0" stroke="#E8734A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+          Reflex
+        </a>
+        <nav>
+          <a href="#what">What it does</a>
+          <a href="#start">Get started</a>
+          <a href="#privacy">Privacy</a>
+        </nav>
+      </header>
+
+      <span class="eyebrow">Private · Local · Telegram</span>
+      <h1>Your own assistant.<br /><span class="grad">On your own machine.</span></h1>
+      <p class="lead">Reflex lives in your Telegram and runs entirely on a private server — no cloud AI, no ads, no tracking. It remembers what matters to you, files your voice notes and documents, and handles the small stuff so you can get on with the work.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://t.me/cube007_bot">Open in Telegram →</a>
+        <a class="btn btn-ghost" href="#what">See what it does</a>
+      </div>
+      <p class="note">Invite-only: you need to be added to the allow-list before the bot replies.</p>
+    </div>
+  </div>
+
+  <section id="what">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <p class="sub">A quiet, local assistant for the everyday load — your notes, dates, documents, and a memory you can talk to.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">💬</div><h3>Talk, ask, decide</h3><p>A tool-using assistant in your Telegram chat — concise answers, no walls of text, no internet needed for the reasoning.</p></div>
+        <div class="card"><div class="ico">🎙️</div><h3>Voice notes</h3><p>Send a voice memo; it is transcribed on the server and filed in a searchable voice dump. <em>"What did I say about…"</em></p></div>
+        <div class="card"><div class="ico">🗄️</div><h3>Vault</h3><p>Photos, PDFs and scans are saved permanently and full-text searchable — bookings, letters, receipts, tickets: nothing gets lost.</p></div>
+        <div class="card"><div class="ico">⏰</div><h3>Reminders &amp; to-dos</h3><p>One-off reminders, a smart rotating to-do list in the morning brief, projects and trips with next steps.</p></div>
+        <div class="card"><div class="ico">🧠</div><h3>Memory</h3><p><em>"Remember that I prefer…"</em> — durable facts and preferences, with expiry for time-bound things like flights.</p></div>
+        <div class="card"><div class="ico">📅</div><h3>Gmail &amp; Calendar</h3><p>Search mail, draft replies, and read or create calendar events — each one with your explicit ✓ before anything is sent.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" class="alt">
+    <div class="wrap">
+      <h2>Get started in a minute</h2>
+      <p class="sub">If you are on the invite list you can start immediately — your profile is created on first contact.</p>
+      <ol class="steps">
+        <li><b>Message the bot</b> — open <a href="https://t.me/cube007_bot">@cube007_bot</a> on Telegram and say hello.</li>
+        <li><b>Tell it where you are</b> — share a 📍 location pin (sets your timezone) or use <code>/timezone</code>.</li>
+        <li><b>Use it naturally</b> — <em>"remind me tomorrow at 9…"</em>, <em>"add a to-do…"</em>, <em>"remember…"</em>, send a voice note or a PDF.</li>
+        <li><b>Connect Google (optional)</b> — send <code>/google</code> and follow the link to link your Gmail &amp; Calendar. You can revoke access at any time.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>Private by design</h2>
+      <p class="sub">Reflex runs on the operator's own server — not in a cloud, not on someone else's model.</p>
+      <div class="two">
+        <div class="panel">
+          <h3>Your own private space</h3>
+          <ul class="checks">
+            <li>One isolated profile per Telegram user — nobody else can see your messages, notes, files or memory.</li>
+            <li>Nothing is shared with advertisers, analytics tools or third parties.</li>
+            <li>No cloud AI — reasoning, transcription and storage stay on the local machine.</li>
+            <li>Only Google APIs (if you connect them) talk to Google, on your behalf.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>You stay in control</h3>
+          <ul class="checks">
+            <li>Sending email and creating/moving calendar events always need your ✓ confirmation.</li>
+            <li>Revoke Google access any time in your Google Account → <em>Third-party apps</em>.</li>
+            <li>Want your data deleted? <a href="mailto:anupamdey2307@gmail.com">Ask the operator</a> — your profile is removed.</li>
+            <li>Full details in the <a href="/reflex-privacy.html">privacy policy</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>Reflex — a private, self-hosted personal assistant. Personal/family use only.<br />
+      <a href="/reflex-privacy.html">Privacy policy</a> · <a href="mailto:anupamdey2307@gmail.com">Contact</a> · <a href="https://t.me/cube007_bot">@cube007_bot</a></p>
+    </div>
+  </footer>
+</body>
+</html>
