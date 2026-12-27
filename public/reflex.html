@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reflex — Everyday life, handled. Your mind, lighter.</title>
-  <meta name="description" content="Reflex is a warm, practical personal assistant in Telegram that lightens your day-to-day load: reminders, to-dos, voice notes, a searchable vault, memory, and Gmail & Calendar with your approval. Private and self-hosted." />
+  <meta name="description" content="Reflex is a warm personal assistant and accountability buddy in Telegram — for travel plans, meeting friends, books you are writing, fitness goals and life plans. Private and self-hosted." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Reflex — Your day, a little lighter." />
-  <meta property="og:description" content="A friendly, practical assistant in Telegram that takes the small stuff off your hands — projects, trips, a dump-it-in vault, and everyday reminders. Private and self-hosted." />
+  <meta property="og:description" content="A warm personal assistant and accountability buddy in Telegram — travel, meeting friends, your book, fitness goals and life plans. Private and self-hosted." />
   <meta property="og:url" content="https://machbar.tech/reflex.html" />
   <meta property="og:image" content="https://machbar.tech/images/reflex-og.png" />
   <meta property="og:image:width" content="1200" />
@@ -330,6 +330,7 @@
       background: var(--honey-soft); border: 1px solid var(--honey-line); z-index: 0;
     }
     .day-stage-wrap .phone { position: relative; z-index: 1; }
+    #dayPhoneBody { min-height: 505px; }
     .day-phone-swap { display: flex; flex-direction: column; gap: 7px; animation: swapIn .3s ease both; }
     @keyframes swapIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     @keyframes bubbleIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
@@ -672,9 +673,9 @@
             Your mind, <span class="hl-underline"><span class="serif">lighter.</span><svg viewBox="0 0 160 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C42 3 98 2 157 7" stroke="#F5B82E" stroke-width="5.5" fill="none" stroke-linecap="round"/></svg></span>
           </h1>
           <p class="hero-lead">
-            Reflex is a warm, practical assistant that takes the small stuff off your hands.
-            Text it, send a voice note, or forward that PDF you keep meaning to deal with — it remembers,
-            organises, reminds and drafts, so your day feels simpler and your head feels clearer.
+            Reflex is a warm personal assistant — and a gentle <strong>accountability buddy</strong> — in Telegram.
+            Plan trips and catch-ups with friends, keep your book, fitness goals and life plans moving,
+            and let it do the remembering, reminding and nudging.
           </p>
           <div class="hero-ctas">
             <a class="btn btn-blue" href="https://t.me/cube007_bot">
@@ -691,11 +692,11 @@
             Invite-only for now · No ads, no tracking · Private to you
           </p>
           <ul class="hero-topics" aria-label="Everyday things Reflex helps with">
-            <li>Reminders &amp; to-dos</li>
-            <li>Voice notes</li>
-            <li>Paperwork &amp; vault</li>
-            <li>Gmail &amp; Calendar</li>
-            <li>Trips &amp; projects</li>
+            <li>Trips &amp; travel plans</li>
+            <li>Friends &amp; calendar</li>
+            <li>Books &amp; projects</li>
+            <li>Fitness &amp; habits</li>
+            <li>Voice &amp; memory</li>
           </ul>
         </div>
 
@@ -709,9 +710,9 @@
           </div>
 
           <div class="float-card fc-morning" aria-hidden="true">
-            <div class="fc-top"><svg class="icon"><use href="#i-bell"/></svg> Reminder · 5:30 PM</div>
-            <div class="fc-title">Pick up the dry cleaning</div>
-            <div class="fc-sub">Pulled from your morning voice note</div>
+            <div class="fc-top"><svg class="icon"><use href="#i-bell"/></svg> Reminder · 7:00 AM</div>
+            <div class="fc-title">Morning run — 30 min</div>
+            <div class="fc-sub">Part of your Layered Life Plan</div>
           </div>
 
           <div class="phone" aria-label="Example Telegram conversation with Reflex">
@@ -755,12 +756,12 @@
                 </div>
 
                 <div class="b in">
-                  <p>From your voice note, two things for today:</p>
+                  <p>From your morning voice note:</p>
                   <div class="b-quote">
-                    <div>• Pick up dry cleaning (by 7)</div>
-                    <div>• Call electrician re: hall light</div>
+                    <div>• 30-min run — Layered Life Plan</div>
+                    <div>• Write 500 words (Chapter 4)</div>
                   </div>
-                  <p>Added to your to-dos, with a <strong>5:30 PM</strong> reminder so the shop doesn't close on you.</p>
+                  <p>Added to your lists, with a <strong>7:00 AM</strong> reminder tomorrow so the run doesn't slide.</p>
                   <span class="meta">9:12</span>
                 </div>
 
@@ -806,7 +807,7 @@
         <div class="sec-head">
           <span class="kicker">A day with Reflex</span>
           <h2 id="dayHeading">From first coffee to <em class="serif">lights out.</em></h2>
-          <p class="sub">An ordinary Tuesday with fewer things rattling around your head. Pick a moment below to see what Reflex is doing in the background.</p>
+          <p class="sub">An ordinary Tuesday — training, a book in progress, a trip coming up and a friend to catch up with. Pick a moment to see Reflex keeping track.</p>
         </div>
 
         <div class="day-grid">
@@ -841,22 +842,18 @@
                       <p><strong>Good morning</strong> — Tuesday 29 Dec</p>
                       <div class="b-quote">
                         <div class="q-title">📋 To-dos</div>
-                        <div>• Book train tickets <span style="color:#6C7B8C">(due today)</span></div>
-                        <div>• 📂 <strong>Kitchen renovation</strong></div>
-                        <div style="padding-left:10px">– Compare tap quotes 🔁</div>
-                        <div>• Pick up dry cleaning</div>
+                        <div>• 📂 <strong>Layered Life Plan</strong></div>
+                        <div style="padding-left:10px">– Morning run · Week 4 🔁</div>
+                        <div>• 📂 <strong>Book — first draft</strong></div>
+                        <div style="padding-left:10px">– Write 500 words on Ch. 4</div>
                       </div>
                       <div class="b-quote">
                         <div class="q-title">⏰ Next 48h</div>
-                        <div>• Tue 18:00 — Call electrician</div>
-                        <div>• Wed 09:30 — Dentist check-in</div>
+                        <div>• Today 20:00 — Outline Ch. 4</div>
+                        <div>• Tomorrow 07:00 — Easy 5K run</div>
                       </div>
-                      <p><strong>🧠 Recent memories:</strong><br />• Train to Frankfurt leaves 08:12, platform 4</p>
-                      <p><strong>📅 Calendar (next 24h):</strong><br />• 10:00 — Design review<br />• 14:00 — Dentist</p>
-                      <span class="meta">7:30 AM</span>
-                    </div>
-                    <div class="b in">
-                      <p style="font-size:12px;color:#425466;margin:0">2 old to-dos have passed their due date. Say <strong>“sweep my todos”</strong> if you'd like to tidy them up.</p>
+                      <p><strong>🧠 Memory:</strong> Half-marathon 22 Feb (sub-2h)<br /><strong>📅 Today:</strong> 10:00 writing block · 19:30 dinner with Maya</p>
+                      <p style="font-size:11.5px;color:#4B5C70;border-top:1px solid #EDF1F6;padding-top:6px;margin-top:6px">1 overdue: <strong>Book Galle hostel</strong> — say <strong>“sweep my todos”</strong> to review.</p>
                       <span class="meta">7:30 AM</span>
                     </div>
                   </div>
@@ -876,37 +873,37 @@
             <div class="timeline" role="tablist" aria-label="Moments of a day with Reflex" aria-orientation="vertical">
               <button type="button" class="day-trigger" role="tab" id="tab-morning" aria-selected="true" aria-controls="dayPhoneBody" tabindex="0" data-moment="morning" data-clock="07:30">
                 <div class="day-time">07:30</div>
-                <div class="day-title">A morning brief, not a pile-up</div>
+                <div class="day-title">A morning brief that keeps you honest</div>
                 <div class="day-panel-wrap"><div class="day-panel">
-                  <p class="day-desc">One calm message in <em>your</em> timezone: the to-dos that matter today (grouped by project or trip), reminders for the next 48 hours, recent memories that haven't expired yet, and your calendar. Repeating chores reset themselves once ticked off.</p>
-                  <div class="day-tags"><span><code>/digest</code> any time</span><span>Smart rotation</span><span>Recurring to-dos</span></div>
+                  <p class="day-desc">At 7:30 in your timezone: recurring habits, priority to-dos and reminders grouped under your goals and life plans, plus memories and calendar. Repeating habits reset when ticked off — and overdue tasks get flagged once, gently, instead of vanishing.</p>
+                  <div class="day-tags"><span><code>/digest</code> any time</span><span>Recurring habits</span><span>Stale-task check</span></div>
                 </div></div>
               </button>
 
               <button type="button" class="day-trigger" role="tab" id="tab-voice" aria-selected="false" aria-controls="dayPhoneBody" tabindex="-1" data-moment="voice" data-clock="11:15">
                 <div class="day-time">11:15</div>
-                <div class="day-title">Hands full? Just send a voice note</div>
+                <div class="day-title">Story ideas on a walk, never lost</div>
                 <div class="day-panel-wrap"><div class="day-panel">
-                  <p class="day-desc">Ramble a thought from the car or while cooking. Reflex transcribes it locally on the server, files it in your dated voice dump, and remembers what was said — so you can ask for the exact detail weeks later.</p>
-                  <div class="day-tags"><span>Local transcription</span><span>Searchable voice dump</span><span>Context recall</span></div>
+                  <p class="day-desc">Talk through a chapter idea, a fitness tweak or tomorrow's plan while you're out walking. Reflex transcribes it locally on the server, files it in your voice dump, and remembers what you said weeks later.</p>
+                  <div class="day-tags"><span>Local transcription</span><span>Voice dump recall</span><span>Book &amp; project notes</span></div>
                 </div></div>
               </button>
 
               <button type="button" class="day-trigger" role="tab" id="tab-paper" aria-selected="false" aria-controls="dayPhoneBody" tabindex="-1" data-moment="paper" data-clock="16:05">
                 <div class="day-time">16:05</div>
-                <div class="day-title">Paperwork lands. It doesn't pile up.</div>
+                <div class="day-title">Plans with a friend, in one message</div>
                 <div class="day-panel-wrap"><div class="day-panel">
-                  <p class="day-desc">Send a PDF, letter scan or receipt photo. Reflex saves it permanently to your searchable vault, summarises what matters, remembers key dates — and drafts the reply. Sending always waits for your tap.</p>
-                  <div class="day-tags"><span><code>/vault</code> to browse</span><span>Full-text search</span><span>Gmail drafts + ✓</span></div>
+                  <p class="day-desc">Finding a time to meet a friend shouldn't take ten messages. Reflex checks your real calendar for open slots, puts the plan on your calendar and drafts a quick note to them — nothing booked or sent until you tap ✓.</p>
+                  <div class="day-tags"><span>Calendar check</span><span>Gmail draft</span><span>Always needs ✓</span></div>
                 </div></div>
               </button>
 
               <button type="button" class="day-trigger" role="tab" id="tab-evening" aria-selected="false" aria-controls="dayPhoneBody" tabindex="-1" data-moment="evening" data-clock="21:15">
                 <div class="day-time">21:15</div>
-                <div class="day-title">Trips, projects &amp; a clear head before bed</div>
+                <div class="day-title">Travel plans, all in one place</div>
                 <div class="day-panel-wrap"><div class="day-panel">
-                  <p class="day-desc">Check where a trip or project stands — dates, route, Now and Next steps, open tasks. Offload tomorrow's worry in one line, check the weather where you're headed, or tell Reflex you're in a new city and it adjusts its clock.</p>
-                  <div class="day-tags"><span><code>/projects</code></span><span><code>/trips</code></span><span>Weather &amp; web lookup</span><span>Timezone travel</span></div>
+                  <p class="day-desc">Ask where a trip stands — dates, route, bookings, packing left to do — plus weather where you're headed. Offload tomorrow's plan before bed, and if you're travelling, reminders and your morning brief already run on local time.</p>
+                  <div class="day-tags"><span><code>/trips</code></span><span><code>/projects</code></span><span>Weather &amp; timezone</span></div>
                 </div></div>
               </button>
             </div>
@@ -921,22 +918,18 @@
               <p><strong>Good morning</strong> — Tuesday 29 Dec</p>
               <div class="b-quote">
                 <div class="q-title">📋 To-dos</div>
-                <div>• Book train tickets <span style="color:#6C7B8C">(due today)</span></div>
-                <div>• 📂 <strong>Kitchen renovation</strong></div>
-                <div style="padding-left:10px">– Compare tap quotes 🔁</div>
-                <div>• Pick up dry cleaning</div>
+                <div>• 📂 <strong>Layered Life Plan</strong></div>
+                <div style="padding-left:10px">– Morning run · Week 4 🔁</div>
+                <div>• 📂 <strong>Book — first draft</strong></div>
+                <div style="padding-left:10px">– Write 500 words on Ch. 4</div>
               </div>
               <div class="b-quote">
                 <div class="q-title">⏰ Next 48h</div>
-                <div>• Tue 18:00 — Call electrician</div>
-                <div>• Wed 09:30 — Dentist check-in</div>
+                <div>• Today 20:00 — Outline Ch. 4</div>
+                <div>• Tomorrow 07:00 — Easy 5K run</div>
               </div>
-              <p><strong>🧠 Recent memories:</strong><br />• Train to Frankfurt leaves 08:12, platform 4</p>
-              <p><strong>📅 Calendar (next 24h):</strong><br />• 10:00 — Design review<br />• 14:00 — Dentist</p>
-              <span class="meta">7:30 AM</span>
-            </div>
-            <div class="b in">
-              <p style="font-size:12px;color:#425466;margin:0">2 old to-dos have passed their due date. Say <strong>“sweep my todos”</strong> if you'd like to tidy them up.</p>
+              <p><strong>🧠 Memory:</strong> Half-marathon 22 Feb (sub-2h)<br /><strong>📅 Today:</strong> 10:00 writing block · 19:30 dinner with Maya</p>
+              <p style="font-size:11.5px;color:#4B5C70;border-top:1px solid #EDF1F6;padding-top:6px;margin-top:6px">1 overdue: <strong>Book Galle hostel</strong> — say <strong>“sweep my todos”</strong> to review.</p>
               <span class="meta">7:30 AM</span>
             </div>
           </div>
@@ -950,28 +943,24 @@
                 <div class="voice-play"><svg viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z"/></svg></div>
                 <div class="voice-mid">
                   <svg viewBox="0 0 112 20" preserveAspectRatio="none" aria-hidden="true"><g fill="#53BF63"><rect x="0" y="4" width="3" height="12" rx="1.5"/><rect x="6" y="2" width="3" height="16" rx="1.5"/><rect x="12" y="7" width="3" height="6" rx="1.5"/><rect x="18" y="3" width="3" height="14" rx="1.5"/><rect x="24" y="6" width="3" height="8" rx="1.5"/><rect x="30" y="1" width="3" height="18" rx="1.5"/><rect x="36" y="5" width="3" height="10" rx="1.5"/><rect x="42" y="8" width="3" height="4" rx="1.5"/><rect x="48" y="2" width="3" height="16" rx="1.5"/><rect x="54" y="4" width="3" height="12" rx="1.5"/><rect x="60" y="6" width="3" height="8" rx="1.5"/><rect x="66" y="1" width="3" height="18" rx="1.5"/><rect x="72" y="4" width="3" height="12" rx="1.5"/><rect x="78" y="7" width="3" height="6" rx="1.5"/><rect x="84" y="3" width="3" height="14" rx="1.5"/><rect x="90" y="5" width="3" height="10" rx="1.5"/><rect x="96" y="2" width="3" height="16" rx="1.5"/><rect x="102" y="6" width="3" height="8" rx="1.5"/></g></svg>
-                  <span class="voice-dur">0:28</span>
+                  <span class="voice-dur">0:26</span>
                 </div>
               </div>
               <span class="meta">11:14 <svg viewBox="0 0 16 10"><path d="M1 5l3 3 5-6M8 8l5-6"/></svg></span>
             </div>
             <div class="b in">
-              <p>Transcribed and filed in your voice dump. Two things to do came out of it:</p>
-              <div class="b-quote">
-                <div>• Call the plumber about the kitchen tap</div>
-                <div>• Order coffee beans (the dark roast)</div>
-              </div>
-              <p style="font-size:12px;color:#4B5C70">Both added to your to-dos.</p>
+              <p>Transcribed and filed in your voice dump. Sounds like a note for your book:</p>
+              <div class="b-quote">“In Chapter 4, Maya shouldn't forgive him yet — let her walk out and call Priya instead.”</div>
+              <p style="font-size:12px;color:#4B5C70">Tagged to <strong>Book — first draft</strong>. Want a reminder to rework that scene tonight?</p>
               <span class="meta">11:14</span>
             </div>
             <div class="b out">
-              What did I say about the kitchen budget last Tuesday?
+              Yes, at 8 PM. And what did I say about the café scene on Sunday?
               <span class="meta">11:15 <svg viewBox="0 0 16 10"><path d="M1 5l3 3 5-6M8 8l5-6"/></svg></span>
             </div>
             <div class="b in">
-              <p>From last Tuesday's voice note (14:22):</p>
-              <div class="b-quote">“Keep the kitchen budget under €4,500 — and don't skimp on the tap, we use it fifty times a day.”</div>
-              <p style="font-size:12px;color:#4B5C70">Transcript &amp; original audio are saved on the server.</p>
+              <p>Reminder set for <strong>8:00 PM</strong>. From Sunday's voice note (08:40):</p>
+              <div class="b-quote">“The café by the old bookshop — blue awning, smells of cinnamon. That's where he waits.”</div>
               <span class="meta">11:15</span>
             </div>
           </div>
@@ -981,37 +970,31 @@
           <div class="day-phone-swap">
             <div class="tg-date">Today</div>
             <div class="b out">
-              <div class="file-row">
-                <div class="file-badge">PDF</div>
-                <div class="file-info"><strong>home-insurance-2027.pdf</strong><span>248 KB · Document</span></div>
-              </div>
+              Maya wants to do lunch this week — can I make Thursday work?
               <span class="meta">4:04 PM <svg viewBox="0 0 16 10"><path d="M1 5l3 3 5-6M8 8l5-6"/></svg></span>
             </div>
             <div class="b in">
-              <p>Saved to your vault and summarised:</p>
-              <div class="b-quote">
-                <div class="q-title">Home insurance · Renews 12 Jan</div>
-                <div>Annual premium €184 (unchanged)</div>
-                <div>One change: excess rises to €300</div>
-              </div>
-              <p>I saved the renewal date and set a reminder for <strong>5 January</strong> so you have time to decide.</p>
+              <p>Thursday works! You're free between <strong>12:30 and 15:00</strong>. Friday lunch is still open too if you'd rather keep Thursday clear.</p>
               <span class="meta">4:04 PM</span>
             </div>
             <div class="b out">
-              Draft a short reply to my insurer saying I accept the renewal.
+              Thursday 12:30 at Café Nair then — put it on my calendar and draft her a quick email.
               <span class="meta">4:05 PM <svg viewBox="0 0 16 10"><path d="M1 5l3 3 5-6M8 8l5-6"/></svg></span>
             </div>
             <div class="b in">
-              <p>Here's a <strong>draft</strong> — nothing sent yet:</p>
+              <p>Here's the event and a draft — <strong>nothing booked or sent yet</strong>:</p>
+              <div class="b-quote">
+                <div class="q-title">Lunch with Maya</div>
+                <div>Thu · 12:30 – 14:00 · Café Nair</div>
+              </div>
               <div class="draft-box">
-                <div class="d-meta"><strong>To:</strong> service@insurer.example</div>
-                <div class="d-meta"><strong>Subject:</strong> Re: Policy renewal (no. 48291)</div>
-                <div>Hello, I'd like to accept the renewal on the quoted terms. Please confirm. Thank you.</div>
+                <div class="d-meta"><strong>Draft to Maya:</strong> “Hi Maya — Thursday 12:30 at Café Nair works great for me. Looking forward to catching up!”</div>
               </div>
               <span class="meta">4:05 PM</span>
             </div>
-            <div class="tg-kb single" aria-hidden="true">
-              <button type="button" tabindex="-1">✓ Send email</button>
+            <div class="tg-kb" aria-hidden="true">
+              <button type="button" tabindex="-1">✓ Add event</button>
+              <button type="button" tabindex="-1">✓ Send draft</button>
             </div>
           </div>
         </template>
@@ -1064,19 +1047,19 @@
               <div class="status-mini">
                 <div class="sm-head">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                  <strong>Kitchen renovation</strong><span class="sm-file">STATUS.md</span>
+                  <strong>Book — first draft</strong><span class="sm-file">STATUS.md</span>
                 </div>
                 <div class="sm-sync">Synced 2 min ago</div>
                 <div class="sm-div"></div>
-                <div class="sm-row"><span class="sm-pill">Now</span><span style="font-weight:600">Comparing tap quotes</span></div>
-                <div class="sm-row"><span class="sm-pill next">Next</span><span style="display:flex;align-items:center;gap:6px"><span class="sm-check done"></span><span class="sm-done-txt">Choose tiles</span></span></div>
-                <div class="sm-row"><span style="width:38px"></span><span style="display:flex;align-items:center;gap:6px"><span class="sm-check"></span><span>Book plumber (Fri)</span></span></div>
+                <div class="sm-row"><span class="sm-pill">Now</span><span style="font-weight:600">Drafting Chapter 4</span></div>
+                <div class="sm-row"><span class="sm-pill next">Next</span><span style="display:flex;align-items:center;gap:6px"><span class="sm-check done"></span><span class="sm-done-txt">Outline key scenes</span></span></div>
+                <div class="sm-row"><span style="width:38px"></span><span style="display:flex;align-items:center;gap:6px"><span class="sm-check"></span><span>Write 500 words (Tue)</span></span></div>
               </div>
             </div>
             <div class="engine-body">
               <div class="engine-title-row"><h3>Projects</h3><span class="engine-cmd">/projects</span></div>
               <p class="engine-tag">Everything in motion, tracked.</p>
-              <p class="engine-desc">Each project keeps a live status page — Now, Next steps, Decisions and Links — synced from its <code style="font-family:var(--font-mono);font-size:.84rem;background:var(--paper-alt);padding:1px 5px;border-radius:4px">STATUS.md</code> and tied to real to-dos. Ask what's happening and get where things actually stand, not a guess.</p>
+              <p class="engine-desc">For a book you're writing, a personal build, or a life plan like your <strong>Layered Life Plan</strong> — each keeps a live page of Now, Next steps and Decisions, tied to real to-dos, so "what's my next step?" always has a clear answer.</p>
               <div class="engine-foot">Auto-syncs every 15 min · Linked to-dos</div>
             </div>
           </article>
@@ -1092,7 +1075,7 @@
             <div class="engine-body">
               <div class="engine-title-row"><h3>Trips</h3><span class="engine-cmd">/trips</span></div>
               <p class="engine-tag">From packing list to landing.</p>
-              <p class="engine-desc">Dates, route, next steps and decisions stay together in one trip card — with your booked flights remembered, tickets in your vault, packing to-dos grouped under the trip, and weather and local time ready when you move.</p>
+              <p class="engine-desc">Plan a solo getaway or a trip with friends: dates, route, next steps and decisions stay in one card, with flights remembered, tickets in your vault, packing to-dos grouped under the trip, and weather and local time when you move.</p>
               <div class="engine-foot">Dates &amp; route · Linked to-dos · Booked flights</div>
             </div>
           </article>
@@ -1137,35 +1120,35 @@
             <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></div>
             <h3>Reminders &amp; to-dos that behave</h3>
             <p>One-off nudges at exact times, repeating habits that reset themselves, priorities and due dates. Ask for a sweep and it rounds up stale tasks — then asks before archiving anything.</p>
-            <div class="try-say"><span>Try saying</span><q>Remind me every weekday at 6 to water the plants.</q></div>
+            <div class="try-say"><span>Try saying</span><q>Add a 7 AM weekday run to my Fitness plan, and remind me tomorrow to write 500 words.</q></div>
           </article>
 
           <article class="feat-card">
             <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg></div>
             <h3>Memory that knows what matters</h3>
             <p>Durable preferences (“I prefer aisle seats”) stay. Time-bound facts like a flight quietly drop out once they're over. You can correct or forget anything with a confirming tap.</p>
-            <div class="try-say"><span>Try saying</span><q>Remember I prefer window seats on morning trains.</q></div>
+            <div class="try-say"><span>Try saying</span><q>Remember I'm training for a half-marathon on 22 Feb, and I prefer morning runs.</q></div>
           </article>
 
           <article class="feat-card">
             <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></div>
             <h3>Weather, web &amp; your news</h3>
             <p>A quick forecast before you head out, live web answers for things that change, and headlines on topics you choose to follow — without opening five different apps.</p>
-            <div class="try-say"><span>Try saying</span><q>Follow Berlin tech news and show me today's brief.</q></div>
+            <div class="try-say"><span>Try saying</span><q>Will it rain during my morning run tomorrow?</q></div>
           </article>
 
           <article class="feat-card">
             <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></div>
             <h3>Voice notes that talk back</h3>
             <p>Every voice memo is transcribed on the server and filed by date alongside the original audio. Think out loud now, pull up the exact sentence months later.</p>
-            <div class="try-say"><span>Try saying</span><q>What did I say last week about the car service?</q></div>
+            <div class="try-say"><span>Try saying</span><q>What did I say about my book's ending last Sunday?</q></div>
           </article>
 
           <article class="feat-card">
             <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></div>
             <h3>Gmail &amp; Calendar, with a polite knock</h3>
             <p>Searches your inbox, reads messages, and writes thoughtful drafts you can open in Gmail. Creating or moving events and sending mail always stop for your ✓.</p>
-            <div class="try-say"><span>Try saying</span><q>Draft a friendly nudge to Rahul about the invoice.</q></div>
+            <div class="try-say"><span>Try saying</span><q>Find a free evening next week for dinner with Priya, and draft a quick note.</q></div>
           </article>
 
           <article class="feat-card">
@@ -1200,34 +1183,34 @@
               <img src="images/reflex-still-life.png" width="960" height="720" loading="lazy" decoding="async" alt="Gouache-style illustration of a calm, sunlit morning table with a navy mug of tea, a blue notebook, keys, a yellow umbrella and a phone showing chat bubbles." />
             </picture>
           </div>
-          <p class="print-caption">Fewer loose ends, a clearer table.</p>
+          <p class="print-caption">Small promises, kept one morning at a time.</p>
         </div>
 
         <div>
-          <span class="kicker">Why it feels lighter</span>
-          <h2 id="headspaceHeading">Less to manage. <em class="serif">More headspace.</em></h2>
-          <p class="sub">Most tools ask you to open another dashboard, organise another list, maintain another system. Reflex lives in a chat you already open all day — and quietly takes care of the remembering, filing and chasing.</p>
+          <span class="kicker">Your accountability buddy</span>
+          <h2 id="headspaceHeading">Someone in your corner, <em class="serif">every morning.</em></h2>
+          <p class="sub">Goals rarely slip all at once — they slip one postponed Tuesday at a time. Reflex remembers what you're working toward and keeps it gently in front of you, without becoming a nagging boss.</p>
 
           <div class="promises">
             <div class="promise">
-              <div class="promise-ic"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></div>
+              <div class="promise-ic"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></div>
               <div>
-                <h3>Talks like a person, not a manual</h3>
-                <p>Short, clear replies — no walls of text, no corporate filler. And when it doesn't know something, it tells you honestly instead of making it up.</p>
+                <h3>Keeps your goals in the morning brief</h3>
+                <p>Fitness habits, writing sessions and life-plan tasks show up alongside your reminders and calendar at 7:30 — rotating thoughtfully so the important stuff never gets buried under a long list.</p>
               </div>
             </div>
             <div class="promise">
-              <div class="promise-ic"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></div>
+              <div class="promise-ic"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></div>
               <div>
-                <h3>Connects the dots so you don't repeat yourself</h3>
-                <p>Your memory, projects, past voice notes and saved files cross-reference each other — so a new letter or booking lands with its context already attached.</p>
+                <h3>Notices when something slips — once, kindly</h3>
+                <p>If a to-do's due date passes, Reflex mentions it once a day and offers to review together: postpone it, archive it or keep it. Never nagging in a loop, never deleting without your say.</p>
               </div>
             </div>
             <div class="promise">
-              <div class="promise-ic"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></div>
+              <div class="promise-ic"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg></div>
               <div>
-                <h3>Prepares the work, leaves the call to you</h3>
-                <p>It drafts the email, lines up the calendar event and sorts the list — and always waits for your nod before anything leaves your hands.</p>
+                <h3>Remembers what you promised yourself</h3>
+                <p><em>“Remember I'm finishing my book draft by June.”</em> Tell it once and it holds that goal across chats — connecting new reminders, to-dos and project next steps back to why you started.</p>
               </div>
             </div>
           </div>
