@@ -390,27 +390,6 @@
     .engine-desc { font-size: .93rem; line-height: 1.65; color: var(--ink-2); margin: 0 0 18px; }
     .engine-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: .8rem; color: var(--ink-3); }
 
-    /* Mini UI: STATUS.md card */
-    .status-mini {
-      width: 100%; max-width: 272px; background: #fff; border: 1px solid #E1E8F0; border-radius: 13px;
-      padding: 12px 14px; box-shadow: 0 10px 24px -16px rgba(22, 34, 48, .2); transform: rotate(-1.2deg);
-      font-size: 11.5px; line-height: 1.4; color: var(--ink);
-    }
-    .sm-head { display: flex; align-items: center; gap: 6px; }
-    .sm-head svg { width: 13px; height: 13px; color: var(--blue); }
-    .sm-head strong { font-size: 12px; font-weight: 700; flex: 1; min-width: 0; }
-    .sm-file { font-family: var(--font-mono); font-size: 9px; color: var(--ink-3); }
-    .sm-sync { display: flex; align-items: center; gap: 5px; font-size: 9.5px; color: #4E7D58; margin: 4px 0 8px 19px; font-weight: 500; }
-    .sm-sync::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #4EB257; }
-    .sm-div { border-top: 1px dashed #E6ECF2; margin: 0 0 8px; }
-    .sm-row { display: flex; align-items: center; gap: 7px; margin-top: 5px; font-size: 11.2px; }
-    .sm-pill { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; background: var(--blue-soft); color: var(--blue-dark); padding: 2px 6px; border-radius: 4px; }
-    .sm-pill.next { background: var(--honey-soft); color: var(--honey-deep); }
-    .sm-check { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid #B8C5D4; display: inline-block; flex-shrink: 0; }
-    .sm-check.done { background: var(--blue); border-color: var(--blue); position: relative; }
-    .sm-check.done::after { content: ""; position: absolute; left: 2.5px; top: 0.5px; width: 3px; height: 6px; border: solid #fff; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
-    .sm-done-txt { color: #8B98A8; text-decoration: line-through; }
-
     /* Mini UI: Vault drop & classify */
     .vault-mini { width: 100%; max-width: 280px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
     .vm-inputs { display: flex; gap: 6px; }
@@ -432,8 +411,8 @@
     .vm-card .t { font-size: 11px; font-weight: 700; color: var(--ink); display: block; }
     .vm-card .s { font-size: 9.8px; color: var(--ink-3); display: block; }
 
-    .trips-pic { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
-    .trips-pic img { height: 100%; width: 100%; object-fit: contain; }
+    .engine-pic { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+    .engine-pic img { height: 100%; width: 100%; object-fit: contain; }
 
     /* ── Features ─────────────────────────────────────────── */
     .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -1043,18 +1022,11 @@
         <div class="engines-grid">
           <!-- Engine 1: Projects -->
           <article class="engine-card">
-            <div class="engine-visual" aria-hidden="true">
-              <div class="status-mini">
-                <div class="sm-head">
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                  <strong>Book — first draft</strong><span class="sm-file">STATUS.md</span>
-                </div>
-                <div class="sm-sync">Synced 2 min ago</div>
-                <div class="sm-div"></div>
-                <div class="sm-row"><span class="sm-pill">Now</span><span style="font-weight:600">Drafting Chapter 4</span></div>
-                <div class="sm-row"><span class="sm-pill next">Next</span><span style="display:flex;align-items:center;gap:6px"><span class="sm-check done"></span><span class="sm-done-txt">Outline key scenes</span></span></div>
-                <div class="sm-row"><span style="width:38px"></span><span style="display:flex;align-items:center;gap:6px"><span class="sm-check"></span><span>Write 500 words (Tue)</span></span></div>
-              </div>
+            <div class="engine-visual">
+              <picture class="engine-pic">
+                <source srcset="images/reflex-projects.webp" type="image/webp" />
+                <img src="images/reflex-projects.png" width="960" height="720" loading="lazy" decoding="async" alt="Illustration of a project checklist clipboard beside rising progress steps with a milestone flag and a pencil." />
+              </picture>
             </div>
             <div class="engine-body">
               <div class="engine-title-row"><h3>Projects</h3><span class="engine-cmd">/projects</span></div>
@@ -1067,7 +1039,7 @@
           <!-- Engine 2: Trips -->
           <article class="engine-card">
             <div class="engine-visual">
-              <picture class="trips-pic">
+              <picture class="engine-pic">
                 <source srcset="images/reflex-trips.webp" type="image/webp" />
                 <img src="images/reflex-trips.png" width="960" height="720" loading="lazy" decoding="async" alt="Illustrated travel cluster with a yellow suitcase, folded map, camera, navy passport, compass and sunglasses." />
               </picture>
