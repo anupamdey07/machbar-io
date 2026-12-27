@@ -3,158 +3,1290 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reflex — your private, local personal assistant</title>
-  <meta name="description" content="Reflex is a private, fully-local personal assistant that lives in Telegram — on your own machine, in your own private space. Voice notes, vault, memory, reminders, Gmail & Calendar with your approval." />
+  <title>Reflex — Everyday life, handled. Your mind, lighter.</title>
+  <meta name="description" content="Reflex is a warm, practical personal assistant in Telegram that lightens your day-to-day load: reminders, to-dos, voice notes, a searchable vault, memory, and Gmail & Calendar with your approval. Private and self-hosted." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Reflex — your private, local personal assistant" />
-  <meta property="og:description" content="A personal assistant that lives in your Telegram, runs on your own machine, and remembers what matters." />
+  <meta property="og:title" content="Reflex — A lighter mind for busy days" />
+  <meta property="og:description" content="A friendly, practical assistant in Telegram that takes the small stuff off your hands — and keeps your data on private hardware." />
   <meta property="og:url" content="https://machbar.tech/reflex.html" />
-  <meta name="theme-color" content="#2D4A3E" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%232D4A3E'/%3E%3Cpath d='M8 26c4-8 8-8 12 0s8 8 12 0' stroke='%23E8734A' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#162230" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162230'/%3E%3Cpath d='M8.5 22c0-11.5 13-11.5 13 0' stroke='%23F5B82E' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M16.8 18.2L21.5 22.8l4.7-4.6' stroke='%23F5B82E' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --forest: #2D4A3E; --forest-dark: #1B2C25; --forest-light: #3E6655;
-      --sage: #E8F0E6; --sage-light: #F2F7F1; --surface: #FAFCFA;
-      --cream: #F5F0E8; --coral: #E8734A; --mint: #7FB99B; --charcoal: #2C3E2D; --muted: #5A7A5C;
+      --paper: #FCFBF7;
+      --paper-alt: #F2F5F9;
+      --surface: #FFFFFF;
+      --ink: #162230;
+      --ink-2: #3E4C5E;
+      --ink-3: #5F6D7E;
+      --line: #E3E8EF;
+      --line-strong: #CCD6E2;
+      --blue: #1B6DE0;
+      --blue-dark: #1457BC;
+      --blue-soft: #EAF2FE;
+      --sky: #6EC1FF;
+      --honey: #F5B82E;
+      --honey-soft: #FFF5D9;
+      --honey-line: #F0D48A;
+      --honey-deep: #8A5B00;
+      --tg-blue: #2AABEE;
+      --tg-out: #EFFDDE;
+      --tg-tick: #4EB257;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --shadow-soft: 0 18px 40px -24px rgba(22, 34, 48, .16);
+      --shadow-phone: 0 32px 64px -24px rgba(22, 34, 48, .28), 0 12px 24px -16px rgba(22, 34, 48, .16);
     }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-           color: var(--charcoal); background: var(--surface); line-height: 1.6; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
     a { color: inherit; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-    header { padding: 18px 0; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; font-size: 1.05rem; text-decoration: none; color: var(--forest); }
-    .brand svg { width: 30px; height: 30px; }
-    nav a { text-decoration: none; color: var(--forest); font-size: .92rem; margin-left: 18px; opacity: .85; }
-    nav a:hover { opacity: 1; text-decoration: underline; }
-    .hero { background: linear-gradient(160deg, var(--sage-light) 0%, var(--sage) 45%, var(--cream) 100%);
-            border-bottom: 1px solid #dfe8dd; }
-    .hero .wrap { padding-top: 56px; padding-bottom: 64px; }
-    .eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-               color: var(--forest-light); background: #fff; border: 1px solid #cfe0cd; padding: 4px 12px; border-radius: 999px; }
-    h1 { font-size: clamp(2.1rem, 5.5vw, 3.3rem); line-height: 1.1; letter-spacing: -.02em; margin: 18px 0 14px; color: var(--forest-dark); }
-    h1 .grad { color: var(--coral); }
-    .lead { font-size: 1.12rem; max-width: 620px; color: #33473a; margin: 0 0 26px; }
-    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .btn { display: inline-block; text-decoration: none; font-weight: 700; border-radius: 12px; padding: 12px 20px; font-size: .98rem; }
-    .btn-primary { background: var(--forest); color: #fff; }
-    .btn-primary:hover { background: var(--forest-dark); }
-    .btn-ghost { border: 1.5px solid var(--forest); color: var(--forest); background: transparent; }
-    .btn-ghost:hover { background: #fff; }
-    .note { font-size: .85rem; color: var(--muted); margin-top: 14px; }
-    section { padding: 56px 0; }
-    h2 { font-size: clamp(1.4rem, 3.4vw, 1.9rem); letter-spacing: -.01em; color: var(--forest-dark); margin: 0 0 10px; }
-    .sub { color: var(--muted); margin: 0 0 28px; max-width: 640px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .card { background: #fff; border: 1px solid #e2ebe0; border-radius: 16px; padding: 20px 20px 18px; }
-    .card .ico { font-size: 1.45rem; line-height: 1; }
-    .card h3 { margin: 12px 0 6px; font-size: 1.02rem; color: var(--forest-dark); }
-    .card p { margin: 0; font-size: .92rem; color: #44584a; }
-    .alt { background: var(--sage-light); border-top: 1px solid #dfe8dd; border-bottom: 1px solid #dfe8dd; }
-    .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-    .steps li { position: relative; padding: 16px 18px 16px 58px; background: #fff; border: 1px solid #e2ebe0; border-radius: 14px; font-size: .95rem; }
-    .steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 16px; top: 15px;
-      width: 28px; height: 28px; border-radius: 50%; background: var(--forest); color: #fff; font-weight: 800; font-size: .85rem;
-      display: flex; align-items: center; justify-content: center; }
-    .steps b { color: var(--forest-dark); }
-    .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .panel { background: #fff; border: 1px solid #e2ebe0; border-radius: 16px; padding: 22px; }
-    .panel h3 { margin: 0 0 8px; color: var(--forest-dark); }
-    ul.checks { list-style: none; padding: 0; margin: 0; }
-    ul.checks li { padding-left: 26px; position: relative; margin-bottom: 8px; font-size: .93rem; }
-    ul.checks li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--forest-light); font-weight: 800; }
-    footer { border-top: 1px solid #dfe8dd; padding: 26px 0 40px; font-size: .88rem; color: var(--muted); }
-    footer a { color: var(--forest); }
-    @media (max-width: 560px) { nav a { margin-left: 12px; font-size: .85rem; } .hero .wrap { padding-top: 36px; padding-bottom: 44px; } }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; }
+    ::selection { background: var(--honey-soft); color: var(--ink); }
+    :focus-visible { outline: 2.5px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 100;
+      background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px;
+      text-decoration: none; font-weight: 600; font-size: .9rem; transition: top .2s;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .wrap { max-width: 1152px; margin: 0 auto; padding: 0 28px; }
+    .icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .icon-fill { width: 20px; height: 20px; fill: currentColor; stroke: none; flex-shrink: 0; }
+    .serif { font-family: var(--font-serif); font-style: italic; font-weight: 500; letter-spacing: -.015em; }
+
+    /* ── Header ───────────────────────────────────────────── */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(252, 251, 247, .88);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent; transition: border-color .2s, background .2s;
+    }
+    .site-header.scrolled { border-bottom-color: var(--line); background: rgba(252, 251, 247, .95); }
+    .nav-bar { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; font-size: 1.22rem; letter-spacing: -.03em; color: var(--ink); }
+    .brand svg { width: 34px; height: 34px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { text-decoration: none; font-size: .92rem; font-weight: 500; color: var(--ink-2); transition: color .15s; }
+    .nav-links a:hover { color: var(--blue); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      text-decoration: none; font-weight: 600; font-size: .98rem; line-height: 1.2;
+      padding: 14px 22px; border-radius: 12px; border: 1.5px solid transparent;
+      cursor: pointer; transition: background .18s, border-color .18s, transform .12s, box-shadow .18s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-sm { padding: 10px 16px; font-size: .88rem; border-radius: 10px; }
+    .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 8px 20px -10px rgba(27, 109, 224, .55); }
+    .btn-blue:hover { background: var(--blue-dark); box-shadow: 0 10px 24px -10px rgba(27, 109, 224, .65); }
+    .btn-ink { background: var(--ink); color: #fff; }
+    .btn-ink:hover { background: #25384E; }
+    .btn-outline { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--ink); background: #fff; }
+    .btn-honey { background: var(--honey); color: var(--ink); }
+    .btn-honey:hover { background: #F8C448; }
+
+    /* ── Hero ─────────────────────────────────────────────── */
+    .hero { position: relative; overflow: clip; }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+      gap: 56px; align-items: center; padding: 66px 0 88px;
+    }
+    .eyebrow-line {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .8rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 22px;
+    }
+    .eyebrow-line::before { content: ""; width: 26px; height: 2px; background: var(--honey); border-radius: 2px; }
+    h1 {
+      margin: 0 0 24px; font-size: clamp(2.6rem, 5.1vw, 4.1rem);
+      line-height: 1.05; letter-spacing: -.042em; font-weight: 700; color: var(--ink);
+    }
+    .hl-underline { position: relative; display: inline-block; color: var(--blue); }
+    .hl-underline .serif { color: var(--blue); }
+    .hl-underline svg {
+      position: absolute; left: -2%; bottom: -9px; width: 104%; height: 14px;
+      pointer-events: none; overflow: visible;
+    }
+    .hero-lead { font-size: 1.13rem; line-height: 1.68; color: var(--ink-2); max-width: 540px; margin: 0 0 32px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .hero-note { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: .86rem; color: var(--ink-3); }
+    .hero-note .icon { width: 15px; height: 15px; color: var(--blue); }
+    .hero-topics {
+      list-style: none; padding: 26px 0 0; margin: 28px 0 0; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .86rem; font-weight: 600; color: var(--ink-2);
+      max-width: 540px;
+    }
+    .hero-topics li { display: flex; align-items: center; gap: 16px; }
+    .hero-topics li:not(:last-child)::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--honey); margin-left: 16px; }
+
+    /* Hero stage & phone */
+    .hero-stage { position: relative; max-width: 432px; width: 100%; margin: 0 auto; padding: 22px 0 44px; }
+    .hero-arch {
+      position: absolute; inset: -6px -14px 4px -14px; z-index: 0;
+      background: var(--blue-soft); border-radius: 230px 230px 32px 32px;
+    }
+    .hero-arch::before {
+      content: ""; position: absolute; inset: 14px -10px -10px 14px; z-index: -1;
+      border: 1.5px solid rgba(27, 109, 224, .2); border-radius: 236px 236px 34px 34px;
+    }
+    .hero-arch::after {
+      content: ""; position: absolute; top: 38px; left: 34px; width: 92px; height: 92px;
+      border-radius: 50%; background: var(--honey-soft); border: 1.5px solid var(--honey-line);
+    }
+
+    .phone {
+      position: relative; z-index: 2; width: 100%; max-width: 352px; margin: 0 auto;
+      background: var(--ink); padding: 10px; border-radius: 44px;
+      box-shadow: var(--shadow-phone), inset 0 0 0 1.5px rgba(255,255,255,.12);
+    }
+    .phone-screen {
+      background: #E6EFF8; border-radius: 35px; overflow: hidden; position: relative;
+      background-image: radial-gradient(rgba(42, 115, 180, .08) 1px, transparent 1.2px);
+      background-size: 22px 22px;
+      display: flex; flex-direction: column;
+    }
+    .tg-status {
+      background: var(--tg-blue); color: #fff; padding: 9px 20px 4px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; font-weight: 600; position: relative;
+    }
+    .tg-island { width: 74px; height: 19px; background: var(--ink); border-radius: 999px; position: absolute; left: 50%; transform: translateX(-50%); top: 6px; }
+    .tg-status-icons { display: flex; align-items: center; gap: 4px; }
+    .tg-status-icons svg { height: 11px; width: auto; display: block; }
+
+    .tg-header {
+      background: var(--tg-blue); color: #fff; padding: 6px 12px 11px;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 1px 2px rgba(15, 60, 100, .12); position: relative; z-index: 2;
+    }
+    .tg-back { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .95; }
+    .tg-avatar {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--ink);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(255,255,255,.22);
+    }
+    .tg-avatar svg { width: 24px; height: 24px; }
+    .tg-peer { display: flex; flex-direction: column; line-height: 1.2; flex: 1; min-width: 0; }
+    .tg-peer strong { font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+    .tg-peer span { font-size: 11px; color: rgba(255,255,255,.82); }
+    .tg-head-right { display: flex; align-items: center; gap: 13px; color: rgba(255,255,255,.9); }
+    .tg-head-right svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; }
+
+    .tg-body {
+      padding: 12px 10px 10px; display: flex; flex-direction: column; gap: 7px;
+      min-height: 470px; flex: 1;
+    }
+    .tg-date {
+      align-self: center; background: rgba(22, 34, 48, .32); color: #fff;
+      font-size: 10.5px; font-weight: 600; padding: 2.5px 10px; border-radius: 999px; margin-bottom: 2px;
+    }
+    .b {
+      padding: 7px 11px 6px; border-radius: 14px; font-size: 13px; line-height: 1.46;
+      max-width: 87%; box-shadow: 0 1px 1.5px rgba(22, 34, 48, .06); position: relative;
+      word-wrap: break-word; animation: bubbleIn .32s cubic-bezier(.2,.7,.3,1) both;
+    }
+    .b::after { content: ""; display: table; clear: both; }
+    .b.in { align-self: flex-start; background: #fff; color: #182331; border-bottom-left-radius: 4px; }
+    .b.out { align-self: flex-end; background: var(--tg-out); color: #16241A; border-bottom-right-radius: 4px; }
+    .b p { margin: 0 0 4px; }
+    .b p:last-of-type { margin-bottom: 0; }
+    .b strong { font-weight: 700; }
+    .meta { float: right; margin: 10px 0 -3px 8px; font-size: 10px; line-height: 1; color: #93A2B4; display: flex; align-items: center; gap: 2px; }
+    .b.out .meta { color: #6AAF74; }
+    .meta svg { width: 13px; height: 10px; stroke: var(--tg-tick); stroke-width: 1.8; fill: none; }
+
+    .b-quote {
+      margin: 6px 0 5px; padding: 6px 9px; background: rgba(42, 171, 238, .08);
+      border-left: 3px solid #2AABEE; border-radius: 6px; font-size: 12.5px; line-height: 1.5;
+    }
+    .b-quote .q-title { font-weight: 700; color: #162230; margin-bottom: 2px; font-size: 12.5px; }
+    .b-quote .q-sub { color: #425466; font-size: 11.8px; }
+
+    .voice-row { display: flex; align-items: center; gap: 9px; min-width: 178px; padding: 2px 0 3px; }
+    .voice-play {
+      width: 32px; height: 32px; border-radius: 50%; background: #53BF63; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .voice-play svg { width: 13px; height: 13px; fill: #fff; margin-left: 2px; }
+    .voice-mid { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+    .voice-mid svg { width: 100%; height: 20px; display: block; }
+    .voice-dur { font-size: 10.5px; color: #55965E; font-weight: 500; }
+
+    .file-row { display: flex; align-items: center; gap: 10px; padding: 3px 0 4px; min-width: 196px; }
+    .file-badge {
+      width: 38px; height: 38px; border-radius: 10px; background: #E85D44; color: #fff;
+      font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+      letter-spacing: .03em; flex-shrink: 0;
+    }
+    .file-info { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+    .file-info strong { font-size: 12.5px; font-weight: 600; }
+    .file-info span { font-size: 11px; color: #6C7B8C; }
+
+    .draft-box { margin: 6px 0 4px; padding: 7px 9px; background: #F5F8FC; border: 1px solid #E4EBF3; border-radius: 8px; font-size: 11.8px; line-height: 1.48; }
+    .draft-box .d-meta { color: #5B6B7E; font-size: 11px; margin-bottom: 3px; }
+
+    .tg-kb {
+      align-self: flex-start; width: 87%; max-width: 286px; margin-top: -3px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+    }
+    .tg-kb.single { grid-template-columns: 1fr; }
+    .tg-kb button {
+      border: 0; background: rgba(255, 255, 255, .95); color: #1B8BD4;
+      font-size: 12px; font-weight: 600; padding: 8px 8px; border-radius: 8px;
+      box-shadow: 0 1px 1.5px rgba(22, 34, 48, .07); cursor: pointer; transition: background .15s, transform .1s;
+    }
+    .tg-kb button:hover { background: #EAF5FD; }
+    .tg-kb button:active { transform: scale(.98); }
+    .tg-kb button.kb-ok { background: #DFF6E3; color: #23793A; cursor: default; }
+    .tg-kb button.kb-ok:hover { background: #DFF6E3; }
+    .tg-kb button.kb-replay { background: transparent; color: #5E7186; font-weight: 500; font-size: 11px; box-shadow: none; padding: 4px; }
+
+    .tg-composer {
+      background: #FFFFFF; margin: 0 7px 5px; border-radius: 20px; padding: 7px 10px;
+      display: flex; align-items: center; gap: 9px; box-shadow: 0 1px 2px rgba(22,34,48,.06);
+    }
+    .tg-composer > svg { width: 19px; height: 19px; stroke: #94A3B4; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .tg-composer .ph { flex: 1; font-size: 13px; color: #94A3B4; }
+    .tg-composer .tg-mic-circle {
+      width: 30px; height: 30px; border-radius: 50%; background: var(--tg-blue);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin: -3px -3px -3px 0;
+    }
+    .tg-composer .tg-mic-circle svg { width: 15px; height: 15px; stroke: #fff; fill: none; stroke-width: 2; }
+    .tg-homebar { width: 104px; height: 4px; background: rgba(22,34,48,.25); border-radius: 999px; margin: 3px auto 7px; }
+
+    /* Floating cards */
+    .float-card {
+      position: absolute; z-index: 4; border-radius: 16px; padding: 11px 13px;
+      box-shadow: 0 18px 34px -16px rgba(22, 34, 48, .22), 0 2px 6px rgba(22, 34, 48, .05);
+      pointer-events: none; user-select: none;
+    }
+    .fc-vault {
+      top: -8px; right: -26px; width: 192px; background: #fff;
+      border: 1px solid var(--line); transform: rotate(4deg);
+    }
+    .fc-morning {
+      bottom: 4px; left: -22px; width: 194px; background: var(--honey-soft);
+      border: 1px solid var(--honey-line); transform: rotate(-3deg);
+    }
+    .fc-top { display: flex; align-items: center; gap: 7px; font-size: 9.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+    .fc-top .icon { width: 14px; height: 14px; color: var(--blue); }
+    .fc-morning .fc-top { color: var(--honey-deep); }
+    .fc-morning .fc-top .icon { color: #C9890B; }
+    .fc-title { font-size: 13px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; line-height: 1.3; }
+    .fc-sub { font-size: 11px; color: var(--ink-2); margin-top: 3px; line-height: 1.4; }
+    .hero-stage-caption {
+      position: absolute; top: 2px; left: 26px; z-index: 3; margin: 0;
+      font-size: .75rem; font-weight: 600; color: var(--blue-dark);
+      background: rgba(255, 255, 255, .9); border: 1px solid rgba(27, 109, 224, .16);
+      padding: 4px 11px; border-radius: 999px; pointer-events: none;
+    }
+
+    /* ── Section primitives ───────────────────────────────── */
+    section { padding: 96px 0; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: .78rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 16px;
+    }
+    .kicker::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--honey); transform: rotate(45deg); }
+    h2 { font-size: clamp(1.85rem, 3.5vw, 2.6rem); line-height: 1.13; letter-spacing: -.032em; font-weight: 700; margin: 0 0 16px; color: var(--ink); }
+    .sub { font-size: 1.06rem; line-height: 1.68; color: var(--ink-2); max-width: 610px; margin: 0; }
+    .sec-head { margin-bottom: 48px; }
+    .sec-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; margin-bottom: 46px; }
+
+    /* ── Day with Reflex (interactive) ────────────────────── */
+    .day-section { background: var(--paper-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .day-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 64px; align-items: center; }
+    .day-stage-wrap { position: relative; max-width: 380px; width: 100%; margin: 0 auto; }
+    .day-stage-backdrop {
+      position: absolute; inset: 24px -18px -18px 18px; border-radius: 36px;
+      background: var(--honey-soft); border: 1px solid var(--honey-line); z-index: 0;
+    }
+    .day-stage-wrap .phone { position: relative; z-index: 1; }
+    .day-phone-swap { display: flex; flex-direction: column; gap: 7px; animation: swapIn .3s ease both; }
+    @keyframes swapIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes bubbleIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+    .timeline { position: relative; display: flex; flex-direction: column; gap: 6px; }
+    .day-trigger {
+      width: 100%; text-align: left; background: transparent; border: 0; cursor: pointer;
+      padding: 14px 18px 14px 22px; border-radius: 18px; position: relative;
+      display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: baseline;
+      transition: background .2s, box-shadow .2s;
+    }
+    .day-trigger::before {
+      content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px;
+      border-radius: 3px; background: transparent; transition: background .2s;
+    }
+    .day-trigger:hover { background: rgba(255,255,255,.65); }
+    .day-trigger[aria-selected="true"] {
+      background: #fff; box-shadow: var(--shadow-soft); border: 1px solid var(--line);
+      padding: 20px 22px 20px 21px; display: block;
+    }
+    .day-trigger[aria-selected="true"]::before { background: var(--blue); top: 0; bottom: 0; left: -1px; width: 4px; border-radius: 4px 0 0 4px; }
+    .day-time { font-family: var(--font-mono); font-size: .86rem; font-weight: 600; color: var(--ink-3); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .day-trigger[aria-selected="true"] .day-time { display: inline-block; color: var(--blue); background: var(--blue-soft); padding: 3px 9px; border-radius: 6px; font-size: .78rem; margin-bottom: 10px; }
+    .day-title { font-size: 1.06rem; font-weight: 700; color: var(--ink); letter-spacing: -.015em; line-height: 1.35; }
+    .day-trigger[aria-selected="true"] .day-title { font-size: 1.2rem; margin-bottom: 8px; }
+    .day-panel-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s ease; }
+    .day-panel { overflow: hidden; }
+    .day-trigger[aria-selected="true"] .day-panel-wrap { grid-template-rows: 1fr; }
+    .day-desc { font-size: .96rem; line-height: 1.65; color: var(--ink-2); margin: 0 0 14px; padding-top: 2px; }
+    .day-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .day-tags span {
+      font-size: .73rem; font-weight: 600; color: var(--ink-2);
+      background: var(--paper-alt); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px;
+    }
+    .day-tags span code { font-family: var(--font-mono); font-size: .72rem; color: var(--blue-dark); }
+
+    /* ── Features ─────────────────────────────────────────── */
+    .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .feat-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 26px 26px 22px; display: flex; flex-direction: column;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .feat-card:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: var(--shadow-soft); }
+    .feat-ic {
+      width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      background: var(--blue-soft); color: var(--blue); margin-bottom: 18px;
+    }
+    .feat-card:nth-child(even) .feat-ic { background: var(--honey-soft); color: #B77B07; }
+    .feat-card h3 { margin: 0 0 8px; font-size: 1.11rem; font-weight: 700; letter-spacing: -.018em; line-height: 1.3; }
+    .feat-card p { margin: 0 0 20px; font-size: .93rem; line-height: 1.64; color: var(--ink-2); }
+    .try-say { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+    .try-say span { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+    .try-say q { font-family: var(--font-serif); font-style: italic; font-size: 1.03rem; color: var(--ink); line-height: 1.4; display: block; quotes: "“" "”"; }
+
+    .cmd-bar {
+      margin-top: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 16px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+    }
+    .cmd-bar .lbl { font-size: .84rem; font-weight: 600; color: var(--ink-2); margin-right: 8px; }
+    .cmd-chip {
+      font-family: var(--font-mono); font-size: .78rem; color: var(--ink);
+      background: var(--paper-alt); border: 1px solid var(--line); border-radius: 7px; padding: 3px 9px;
+    }
+    .cmd-chip small { font-family: var(--font-sans); color: var(--ink-3); font-size: .74rem; margin-left: 5px; }
+
+    /* ── Headspace (illustration + promises) ───────────────── */
+    .headspace-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 68px; align-items: center; }
+    .print-mat {
+      background: #fff; padding: 16px; border-radius: 26px; border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft); max-width: 520px; width: 100%; margin: 0 auto;
+      transform: rotate(-1.2deg); transition: transform .35s ease;
+    }
+    .print-mat:hover { transform: rotate(0deg); }
+    .print-mat picture { display: block; border-radius: 14px; overflow: hidden; background: var(--paper); aspect-ratio: 4 / 3; }
+    .print-mat img { width: 100%; height: 100%; object-fit: cover; }
+    .print-caption { text-align: center; font-family: var(--font-serif); font-style: italic; font-size: .86rem; color: var(--ink-3); margin-top: 12px; }
+
+    .promises { display: flex; flex-direction: column; gap: 26px; margin-top: 34px; }
+    .promise { display: flex; gap: 16px; align-items: flex-start; }
+    .promise-ic {
+      width: 40px; height: 40px; border-radius: 50%; background: var(--blue-soft); color: var(--blue);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .promise:nth-child(2) .promise-ic { background: var(--honey-soft); color: #B37705; }
+    .promise:nth-child(3) .promise-ic { background: #EDF5EE; color: #3B6E42; }
+    .promise h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 700; letter-spacing: -.015em; }
+    .promise p { margin: 0; font-size: .95rem; line-height: 1.62; color: var(--ink-2); }
+
+    /* ── Privacy (dark ink band) ──────────────────────────── */
+    .privacy-section { background: var(--ink); color: #F3F6FA; position: relative; overflow: clip; }
+    .privacy-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 60px; align-items: start; }
+    .privacy-section .kicker { color: var(--honey); }
+    .privacy-section h2 { color: #fff; }
+    .privacy-section h2 .serif { color: var(--honey); }
+    .privacy-lead { font-size: 1.05rem; line-height: 1.7; color: #C4D0DE; margin: 0 0 28px; }
+    .privacy-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 28px; }
+    .privacy-link-plain { color: #E7EEF7; font-size: .92rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255,255,255,.35); }
+    .privacy-link-plain:hover { text-decoration-color: #fff; }
+    .honest-note {
+      background: rgba(255, 255, 255, .05); border-left: 3px solid var(--honey);
+      border-radius: 0 12px 12px 0; padding: 14px 18px; font-size: .87rem; line-height: 1.64; color: #CBD6E4;
+    }
+    .honest-note strong { color: #fff; }
+
+    .priv-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .priv-card {
+      background: #1D2C3D; border: 1px solid rgba(255, 255, 255, .09); border-radius: 20px; padding: 24px 22px;
+    }
+    .priv-card .icon { color: var(--sky); width: 24px; height: 24px; margin-bottom: 14px; }
+    .priv-card:nth-child(even) .icon { color: var(--honey); }
+    .priv-card h3 { margin: 0 0 8px; font-size: 1.03rem; font-weight: 700; color: #fff; letter-spacing: -.01em; }
+    .priv-card p { margin: 0; font-size: .89rem; line-height: 1.64; color: #C2CEDC; }
+
+    /* ── Get started ──────────────────────────────────────── */
+    .invite-banner {
+      background: var(--honey-soft); border: 1px solid var(--honey-line); border-radius: 18px;
+      padding: 20px 24px; display: flex; gap: 16px; align-items: flex-start; margin-bottom: 48px;
+    }
+    .invite-ic {
+      width: 40px; height: 40px; border-radius: 12px; background: #fff; color: var(--honey-deep);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid var(--honey-line);
+    }
+    .invite-banner p { margin: 0; font-size: .96rem; line-height: 1.64; color: var(--ink); }
+    .invite-banner p strong { font-weight: 700; }
+    .invite-banner a { color: var(--blue-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .invite-banner code { font-family: var(--font-mono); font-size: .85rem; background: rgba(255,255,255,.75); padding: 1px 5px; border-radius: 4px; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+    .step { border-top: 2px solid var(--ink); padding-top: 22px; }
+    .step-num { font-family: var(--font-serif); font-style: italic; font-size: 2.4rem; line-height: 1; color: var(--blue); display: block; margin-bottom: 14px; }
+    .step:nth-child(2) .step-num { color: #C8890B; }
+    .step h3 { margin: 0 0 10px; font-size: 1.13rem; font-weight: 700; letter-spacing: -.018em; }
+    .step p { margin: 0; font-size: .95rem; line-height: 1.66; color: var(--ink-2); }
+    .step a { color: var(--blue-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .step code { font-family: var(--font-mono); font-size: .85rem; background: var(--paper-alt); border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; color: var(--ink); }
+    .step em { font-style: normal; background: var(--blue-soft); color: var(--ink); border-radius: 5px; padding: 1px 6px; font-size: .9rem; }
+
+    /* ── Closing CTA & footer ─────────────────────────────── */
+    .cta-section { padding-top: 16px; padding-bottom: 88px; }
+    .cta-card {
+      position: relative; background: var(--honey); border-radius: 28px; padding: 52px 52px;
+      display: flex; align-items: center; justify-content: space-between; gap: 36px; overflow: hidden;
+    }
+    .cta-art { position: absolute; right: -30px; top: -50px; width: 380px; height: 380px; pointer-events: none; opacity: .13; }
+    .cta-copy { position: relative; z-index: 1; max-width: 560px; }
+    .cta-copy h2 { margin-bottom: 10px; color: var(--ink); }
+    .cta-copy h2 .serif { color: var(--ink); font-weight: 400; }
+    .cta-copy p { margin: 0; font-size: 1.06rem; color: #243244; line-height: 1.6; }
+    .cta-action { position: relative; z-index: 1; text-align: center; flex-shrink: 0; }
+    .cta-action .btn { padding: 16px 28px; font-size: 1.02rem; border-radius: 14px; box-shadow: 0 14px 28px -14px rgba(22, 34, 48, .5); }
+    .cta-fine { font-size: .8rem; color: #2B3A4D; margin-top: 12px; font-weight: 500; }
+
+    .site-footer { border-top: 1px solid var(--line); padding: 32px 0 44px; font-size: .86rem; color: var(--ink-3); }
+    .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); font-size: .95rem; }
+    .footer-brand svg { width: 26px; height: 26px; }
+    .footer-brand span.note { font-weight: 400; color: var(--ink-3); font-size: .84rem; margin-left: 4px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
+    .footer-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { color: var(--blue); }
+
+    /* ── Responsive ───────────────────────────────────────── */
+    @media (max-width: 1180px) {
+      .fc-vault { right: -10px; }
+      .fc-morning { left: -10px; }
+    }
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 44px; padding: 44px 0 68px; }
+      .hero-lead, .hero-topics { max-width: 640px; }
+      .hero-stage { max-width: 420px; }
+      .day-grid { grid-template-columns: 1fr; gap: 40px; }
+      .day-stage-wrap { order: 2; max-width: 380px; }
+      .day-copy-col { order: 1; }
+      .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .headspace-grid { grid-template-columns: 1fr; gap: 44px; }
+      .privacy-grid { grid-template-columns: 1fr; gap: 40px; }
+      .steps-grid { grid-template-columns: 1fr; gap: 28px; }
+      .cta-card { flex-direction: column; align-items: flex-start; padding: 40px 32px; }
+      .cta-action { text-align: left; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 20px; }
+      section { padding: 68px 0; }
+      .nav-bar { height: 66px; }
+      .nav-cta-label-long { display: none; }
+      h1 { font-size: clamp(2.3rem, 11vw, 2.85rem); }
+      .hero-grid { padding-top: 34px; }
+      .hero-ctas .btn { width: 100%; }
+      .float-card { display: none; }
+      .hero-stage-caption { position: static; width: fit-content; margin: 14px auto 0; font-size: .76rem; }
+      .hero-arch { inset: -8px -8px 0 -8px; }
+      .feat-grid, .priv-cards { grid-template-columns: 1fr; }
+      .print-mat { padding: 10px; transform: none; }
+      .invite-banner { padding: 18px; gap: 12px; }
+      .invite-ic { display: none; }
+      .day-trigger[aria-selected="true"] { padding: 18px; }
+      .cta-card { padding: 34px 24px; border-radius: 22px; }
+      .cta-action, .cta-action .btn { width: 100%; }
+      .cta-action { text-align: center; }
+      .footer-brand span.note { display: block; margin-left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+
   </style>
 </head>
-<body>
-  <div class="hero">
-    <div class="wrap">
-      <header>
-        <a class="brand" href="/reflex.html">
-          <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2D4A3E"/><path d="M8 26c4-8 8-8 12 0s8 8 12 0" stroke="#E8734A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-          Reflex
-        </a>
-        <nav>
-          <a href="#what">What it does</a>
-          <a href="#start">Get started</a>
-          <a href="#privacy">Privacy</a>
-        </nav>
-      </header>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-      <span class="eyebrow">Private · Local · Telegram</span>
-      <h1>Your own assistant.<br /><span class="grad">On your own machine.</span></h1>
-      <p class="lead">Reflex lives in your Telegram and runs entirely on a private server — no cloud AI, no ads, no tracking. It remembers what matters to you, files your voice notes and documents, and handles the small stuff so you can get on with the work.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="https://t.me/cube007_bot">Open in Telegram →</a>
-        <a class="btn btn-ghost" href="#what">See what it does</a>
-      </div>
-      <p class="note">Invite-only: you need to be added to the allow-list before the bot replies.</p>
+  <!-- Reusable icon sprite -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-tg" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8M8 12h5"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+      <symbol id="i-card-off" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="3" y1="3" x2="21" y2="21"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="5 12 12 19 19 12"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav-bar">
+      <a class="brand" href="/reflex.html" aria-label="Reflex home">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#162230"/>
+          <path d="M8.5 22c0-11.5 13-11.5 13 0" stroke="#F5B82E" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M16.8 18.2L21.5 22.8l4.7-4.6" stroke="#F5B82E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Reflex
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#day">A day with Reflex</a>
+        <a href="#features">What it handles</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#start">How to start</a>
+      </nav>
+      <a class="btn btn-ink btn-sm" href="https://t.me/cube007_bot">
+        <svg class="icon-fill" style="width:16px;height:16px" aria-hidden="true"><use href="#i-tg"/></svg>
+        <span>Open in Telegram</span>
+      </a>
     </div>
-  </div>
+  </header>
 
-  <section id="what">
-    <div class="wrap">
-      <h2>What it does</h2>
-      <p class="sub">A quiet, local assistant for the everyday load — your notes, dates, documents, and a memory you can talk to.</p>
-      <div class="grid">
-        <div class="card"><div class="ico">💬</div><h3>Talk, ask, decide</h3><p>A tool-using assistant in your Telegram chat — concise answers, no walls of text, no internet needed for the reasoning.</p></div>
-        <div class="card"><div class="ico">🎙️</div><h3>Voice notes</h3><p>Send a voice memo; it is transcribed on the server and filed in a searchable voice dump. <em>"What did I say about…"</em></p></div>
-        <div class="card"><div class="ico">🗄️</div><h3>Vault</h3><p>Photos, PDFs and scans are saved permanently and full-text searchable — bookings, letters, receipts, tickets: nothing gets lost.</p></div>
-        <div class="card"><div class="ico">⏰</div><h3>Reminders &amp; to-dos</h3><p>One-off reminders, a smart rotating to-do list in the morning brief, projects and trips with next steps.</p></div>
-        <div class="card"><div class="ico">🧠</div><h3>Memory</h3><p><em>"Remember that I prefer…"</em> — durable facts and preferences, with expiry for time-bound things like flights.</p></div>
-        <div class="card"><div class="ico">📅</div><h3>Gmail &amp; Calendar</h3><p>Search mail, draft replies, and read or create calendar events — each one with your explicit ✓ before anything is sent.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="start" class="alt">
-    <div class="wrap">
-      <h2>Get started in a minute</h2>
-      <p class="sub">If you are on the invite list you can start immediately — your profile is created on first contact.</p>
-      <ol class="steps">
-        <li><b>Message the bot</b> — open <a href="https://t.me/cube007_bot">@cube007_bot</a> on Telegram and say hello.</li>
-        <li><b>Tell it where you are</b> — share a 📍 location pin (sets your timezone) or use <code>/timezone</code>.</li>
-        <li><b>Use it naturally</b> — <em>"remind me tomorrow at 9…"</em>, <em>"add a to-do…"</em>, <em>"remember…"</em>, send a voice note or a PDF.</li>
-        <li><b>Connect Google (optional)</b> — send <code>/google</code> and follow the link to link your Gmail &amp; Calendar. You can revoke access at any time.</li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="privacy">
-    <div class="wrap">
-      <h2>Private by design</h2>
-      <p class="sub">Reflex runs on the operator's own server — not in a cloud, not on someone else's model.</p>
-      <div class="two">
-        <div class="panel">
-          <h3>Your own private space</h3>
-          <ul class="checks">
-            <li>One isolated profile per Telegram user — nobody else can see your messages, notes, files or memory.</li>
-            <li>Nothing is shared with advertisers, analytics tools or third parties.</li>
-            <li>No cloud AI — reasoning, transcription and storage stay on the local machine.</li>
-            <li>Only Google APIs (if you connect them) talk to Google, on your behalf.</li>
+  <main id="main">
+    <!-- ═══ HERO ═══ -->
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow-line">A personal assistant in Telegram</div>
+          <h1>
+            Everyday life, handled.<br />
+            Your mind, <span class="hl-underline"><span class="serif">lighter.</span><svg viewBox="0 0 160 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C42 3 98 2 157 7" stroke="#F5B82E" stroke-width="5.5" fill="none" stroke-linecap="round"/></svg></span>
+          </h1>
+          <p class="hero-lead">
+            Reflex is a warm, practical assistant that takes the small stuff off your hands.
+            Text it, send a voice note, or forward that PDF you keep meaning to deal with — it remembers,
+            organises, reminds and drafts, so your day feels simpler and your head feels clearer.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-blue" href="https://t.me/cube007_bot">
+              <svg class="icon-fill" aria-hidden="true"><use href="#i-tg"/></svg>
+              Chat with Reflex
+            </a>
+            <a class="btn btn-outline" href="#day">
+              See a day with Reflex
+              <svg class="icon" style="width:17px;height:17px" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+            </a>
+          </div>
+          <p class="hero-note">
+            <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+            Invite-only for now · No ads, no tracking · Private to you
+          </p>
+          <ul class="hero-topics" aria-label="Everyday things Reflex helps with">
+            <li>Reminders &amp; to-dos</li>
+            <li>Voice notes</li>
+            <li>Paperwork &amp; vault</li>
+            <li>Gmail &amp; Calendar</li>
+            <li>Trips &amp; projects</li>
           </ul>
         </div>
-        <div class="panel">
-          <h3>You stay in control</h3>
-          <ul class="checks">
-            <li>Sending email and creating/moving calendar events always need your ✓ confirmation.</li>
-            <li>Revoke Google access any time in your Google Account → <em>Third-party apps</em>.</li>
-            <li>Want your data deleted? <a href="mailto:anupamdey2307@gmail.com">Ask the operator</a> — your profile is removed.</li>
-            <li>Full details in the <a href="/reflex-privacy.html">privacy policy</a>.</li>
-          </ul>
+
+        <div class="hero-stage">
+          <div class="hero-arch" aria-hidden="true"></div>
+
+          <div class="float-card fc-vault" aria-hidden="true">
+            <div class="fc-top"><svg class="icon"><use href="#i-folder"/></svg> Saved to your vault</div>
+            <div class="fc-title">colombo-tickets.pdf</div>
+            <div class="fc-sub">Filed &amp; searchable · Dates noted</div>
+          </div>
+
+          <div class="float-card fc-morning" aria-hidden="true">
+            <div class="fc-top"><svg class="icon"><use href="#i-bell"/></svg> Reminder · 5:30 PM</div>
+            <div class="fc-title">Pick up the dry cleaning</div>
+            <div class="fc-sub">Pulled from your morning voice note</div>
+          </div>
+
+          <div class="phone" aria-label="Example Telegram conversation with Reflex">
+            <div class="phone-screen">
+              <div class="tg-status" aria-hidden="true">
+                <span>9:41</span>
+                <span class="tg-island"></span>
+                <span class="tg-status-icons">
+                  <svg viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx=".8"/><rect x="4.5" y="5" width="3" height="6" rx=".8"/><rect x="9" y="2.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="0" width="3" height="11" rx=".8"/></svg>
+                  <svg viewBox="0 0 25 12" fill="none"><rect x=".6" y=".8" width="21" height="10.4" rx="2.8" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.8" width="15" height="6.4" rx="1.4" fill="currentColor"/><path d="M23 4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </span>
+              </div>
+              <div class="tg-header">
+                <svg class="tg-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                <div class="tg-avatar" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><path d="M8.5 22c0-11.5 13-11.5 13 0" stroke="#F5B82E" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M16.8 18.2L21.5 22.8l4.7-4.6" stroke="#F5B82E" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="tg-peer"><strong>Reflex</strong><span>bot</span></div>
+                <div class="tg-head-right" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+                </div>
+              </div>
+
+              <div class="tg-body">
+                <div class="tg-date">Today</div>
+
+                <div class="b out">
+                  <div class="voice-row">
+                    <div class="voice-play"><svg viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z"/></svg></div>
+                    <div class="voice-mid">
+                      <svg viewBox="0 0 112 20" preserveAspectRatio="none" aria-hidden="true">
+                        <g fill="#53BF63">
+                          <rect x="0" y="6" width="3" height="8" rx="1.5"/><rect x="5" y="3" width="3" height="14" rx="1.5"/><rect x="10" y="5" width="3" height="10" rx="1.5"/><rect x="15" y="1" width="3" height="18" rx="1.5"/><rect x="20" y="4" width="3" height="12" rx="1.5"/><rect x="25" y="7" width="3" height="6" rx="1.5"/><rect x="30" y="2" width="3" height="16" rx="1.5"/><rect x="35" y="5" width="3" height="10" rx="1.5"/><rect x="40" y="8" width="3" height="4" rx="1.5"/><rect x="45" y="3" width="3" height="14" rx="1.5"/><rect x="50" y="6" width="3" height="8" rx="1.5"/><rect x="55" y="1" width="3" height="18" rx="1.5"/><rect x="60" y="4" width="3" height="12" rx="1.5"/><rect x="65" y="7" width="3" height="6" rx="1.5"/><rect x="70" y="3" width="3" height="14" rx="1.5"/><rect x="75" y="5" width="3" height="10" rx="1.5"/><rect x="80" y="2" width="3" height="16" rx="1.5"/><rect x="85" y="6" width="3" height="8" rx="1.5"/><rect x="90" y="4" width="3" height="12" rx="1.5"/><rect x="95" y="8" width="3" height="4" rx="1.5"/><rect x="100" y="5" width="3" height="10" rx="1.5"/><rect x="105" y="7" width="3" height="6" rx="1.5"/>
+                        </g>
+                      </svg>
+                      <span class="voice-dur">0:21</span>
+                    </div>
+                  </div>
+                  <span class="meta">9:12 <svg viewBox="0 0 16 10"><path d="M1 5l3 3 5-6M6 8l3 0M8 8l5-6"/></svg></span>
+                </div>
+
+                <div class="b in">
+                  <p>From your voice note, two things for today:</p>
+                  <div class="b-quote">
+                    <div>• Pick up dry cleaning (by 7)</div>
+                    <div>• Call electrician re: hall light</div>
+                  </div>
+                  <p>Added to your to-dos, with a <strong>5:30 PM</strong> reminder so the shop doesn't close on you.</p>
+                  <span class="meta">9:12</span>
+                </div>
+
+                <div class="b out">
+                  Dinner with Maya Friday at 7:30 — put it in my calendar?
+                  <span class="meta">4:40 PM <svg viewBox="0 0 16 10"><path d="M1 5l3 3 5-6M8 8l5-6"/></svg></span>
+                </div>
+
+                <div class="b in">
+                  <p>Here's what I'll add:</p>
+                  <div class="b-quote">
+                    <div class="q-title">Dinner with Maya</div>
+                    <div>Fri 4 Jan · 7:30 – 9:30 PM</div>
+                  </div>
+                  <p>Only added once you tap ✓.</p>
+                  <span class="meta">4:40 PM</span>
+                </div>
+
+                <div class="tg-kb" id="heroKb">
+                  <button type="button" id="heroYes">✓ Confirm</button>
+                  <button type="button" id="heroNo">✗ Not now</button>
+                </div>
+
+                <div class="b in" id="heroResult" hidden aria-live="polite"></div>
+              </div>
+
+              <div class="tg-composer" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                <span class="ph">Message</span>
+                <div class="tg-mic-circle"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3"/></svg></div>
+              </div>
+              <div class="tg-homebar" aria-hidden="true"></div>
+            </div>
+          </div>
+          <p class="hero-stage-caption">Live preview — tap ✓ Confirm</p>
         </div>
       </div>
     </div>
-  </section>
 
-  <footer>
-    <div class="wrap">
-      <p>Reflex — a private, self-hosted personal assistant. Personal/family use only.<br />
-      <a href="/reflex-privacy.html">Privacy policy</a> · <a href="mailto:anupamdey2307@gmail.com">Contact</a> · <a href="https://t.me/cube007_bot">@cube007_bot</a></p>
+    <!-- ═══ A DAY WITH REFLEX ═══ -->
+    <section id="day" class="day-section" aria-labelledby="dayHeading">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">A day with Reflex</span>
+          <h2 id="dayHeading">From first coffee to <em class="serif">lights out.</em></h2>
+          <p class="sub">An ordinary Tuesday with fewer things rattling around your head. Pick a moment below to see what Reflex is doing in the background.</p>
+        </div>
+
+        <div class="day-grid">
+          <div class="day-stage-wrap">
+            <div class="day-stage-backdrop" aria-hidden="true"></div>
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="tg-status" aria-hidden="true">
+                  <span id="dayClock">07:30</span>
+                  <span class="tg-island"></span>
+                  <span class="tg-status-icons">
+                    <svg viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx=".8"/><rect x="4.5" y="5" width="3" height="6" rx=".8"/><rect x="9" y="2.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="0" width="3" height="11" rx=".8"/></svg>
+                    <svg viewBox="0 0 25 12" fill="none"><rect x=".6" y=".8" width="21" height="10.4" rx="2.8" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.8" width="15" height="6.4" rx="1.4" fill="currentColor"/><path d="M23 4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </span>
+                </div>
+                <div class="tg-header">
+                  <svg class="tg-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                  <div class="tg-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 32 32"><path d="M8.5 22c0-11.5 13-11.5 13 0" stroke="#F5B82E" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M16.8 18.2L21.5 22.8l4.7-4.6" stroke="#F5B82E" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="tg-peer"><strong>Reflex</strong><span>bot</span></div>
+                  <div class="tg-head-right" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+                  </div>
+                </div>
+
+                <div class="tg-body" id="dayPhoneBody" aria-live="polite">
+                  <div class="day-phone-swap">
+                    <div class="tg-date">Tuesday</div>
+                    <div class="b in">
+                      <p><strong>Good morning</strong> — Tuesday 29 Dec</p>
+                      <div class="b-quote">
+                        <div class="q-title">📋 To-dos</div>
+                        <div>• Book train tickets <span style="color:#6C7B8C">(due today)</span></div>
+                        <div>• 📂 <strong>Kitchen renovation</strong></div>
+                        <div style="padding-left:10px">– Compare tap quotes 🔁</div>
+                        <div>• Pick up dry cleaning</div>
+                      </div>
+                      <div class="b-quote">
+                        <div class="q-title">⏰ Next 48h</div>
+                        <div>• Tue 18:00 — Call electrician</div>
+                        <div>• Wed 09:30 — Dentist check-in</div>
+                      </div>
+                      <p><strong>🧠 Recent memories:</strong><br />• Train to Frankfurt leaves 08:12, platform 4</p>
+                      <p><strong>📅 Calendar (next 24h):</strong><br />• 10:00 — Design review<br />• 14:00 — Dentist</p>
+                      <span class="meta">7:30 AM</span>
+                    </div>
+                    <div class="b in">
+                      <p style="font-size:12px;color:#425466;margin:0">2 old to-dos have passed their due date. Say <strong>“sweep my todos”</strong> if you'd like to tidy them up.</p>
+                      <span class="meta">7:30 AM</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tg-composer" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  <span class="ph">Message</span>
+                  <div class="tg-mic-circle"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3"/></svg></div>
+                </div>
+                <div class="tg-homebar" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-copy-col">
+            <div class="timeline" role="tablist" aria-label="Moments of a day with Reflex" aria-orientation="vertical">
+              <button type="button" class="day-trigger" role="tab" id="tab-morning" aria-selected="true" aria-controls="dayPhoneBody" tabindex="0" data-moment="morning" data-clock="07:30">
+                <div class="day-time">07:30</div>
+                <div class="day-title">A morning brief, not a pile-up</div>
+                <div class="day-panel-wrap"><div class="day-panel">
+                  <p class="day-desc">One calm message in <em>your</em> timezone: the to-dos that matter today (grouped by project or trip), reminders for the next 48 hours, recent memories that haven't expired yet, and your calendar. Repeating chores reset themselves once ticked off.</p>
+                  <div class="day-tags"><span><code>/digest</code> any time</span><span>Smart rotation</span><span>Recurring to-dos</span></div>
+                </div></div>
+              </button>
+
+              <button type="button" class="day-trigger" role="tab" id="tab-voice" aria-selected="false" aria-controls="dayPhoneBody" tabindex="-1" data-moment="voice" data-clock="11:15">
+                <div class="day-time">11:15</div>
+                <div class="day-title">Hands full? Just send a voice note</div>
+                <div class="day-panel-wrap"><div class="day-panel">
+                  <p class="day-desc">Ramble a thought from the car or while cooking. Reflex transcribes it locally on the server, files it in your dated voice dump, and remembers what was said — so you can ask for the exact detail weeks later.</p>
+                  <div class="day-tags"><span>Local transcription</span><span>Searchable voice dump</span><span>Context recall</span></div>
+                </div></div>
+              </button>
+
+              <button type="button" class="day-trigger" role="tab" id="tab-paper" aria-selected="false" aria-controls="dayPhoneBody" tabindex="-1" data-moment="paper" data-clock="16:05">
+                <div class="day-time">16:05</div>
+                <div class="day-title">Paperwork lands. It doesn't pile up.</div>
+                <div class="day-panel-wrap"><div class="day-panel">
+                  <p class="day-desc">Send a PDF, letter scan or receipt photo. Reflex saves it permanently to your searchable vault, summarises what matters, remembers key dates — and drafts the reply. Sending always waits for your tap.</p>
+                  <div class="day-tags"><span><code>/vault</code> to browse</span><span>Full-text search</span><span>Gmail drafts + ✓</span></div>
+                </div></div>
+              </button>
+
+              <button type="button" class="day-trigger" role="tab" id="tab-evening" aria-selected="false" aria-controls="dayPhoneBody" tabindex="-1" data-moment="evening" data-clock="21:15">
+                <div class="day-time">21:15</div>
+                <div class="day-title">Trips, projects &amp; a clear head before bed</div>
+                <div class="day-panel-wrap"><div class="day-panel">
+                  <p class="day-desc">Check where a trip or project stands — dates, route, Now and Next steps, open tasks. Offload tomorrow's worry in one line, check the weather where you're headed, or tell Reflex you're in a new city and it adjusts its clock.</p>
+                  <div class="day-tags"><span><code>/projects</code></span><span><code>/trips</code></span><span>Weather &amp; web lookup</span><span>Timezone travel</span></div>
+                </div></div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Templates for interactive day switcher -->
+        <template id="tpl-morning">
+          <div class="day-phone-swap">
+            <div class="tg-date">Tuesday</div>
+            <div class="b in">
+              <p><strong>Good morning</strong> — Tuesday 29 Dec</p>
+              <div class="b-quote">
+                <div class="q-title">📋 To-dos</div>
+                <div>• Book train tickets <span style="color:#6C7B8C">(due today)</span></div>
+                <div>• 📂 <strong>Kitchen renovation</strong></div>
+                <div style="padding-left:10px">– Compare tap quotes 🔁</div>
+                <div>• Pick up dry cleaning</div>
+              </div>
+              <div class="b-quote">
+                <div class="q-title">⏰ Next 48h</div>
+                <div>• Tue 18:00 — Call electrician</div>
+                <div>• Wed 09:30 — Dentist check-in</div>
+              </div>
+              <p><strong>🧠 Recent memories:</strong><br />• Train to Frankfurt leaves 08:12, platform 4</p>
+              <p><strong>📅 Calendar (next 24h):</strong><br />• 10:00 — Design review<br />• 14:00 — Dentist</p>
+              <span class="meta">7:30 AM</span>
+            </div>
+            <div class="b in">
+              <p style="font-size:12px;color:#425466;margin:0">2 old to-dos have passed their due date. Say <strong>“sweep my todos”</strong> if you'd like to tidy them up.</p>
+              <span class="meta">7:30 AM</span>
+            </div>
+          </div>
+        </template>
+
+        <template id="tpl-voice">
+          <div class="day-phone-swap">
+            <div class="tg-date">Today</div>
+            <div class="b out">
+              <div class="voice-row">
+                <div class="voice-play"><svg viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z"/></svg></div>
+                <div class="voice-mid">
+                  <svg viewBox="0 0 112 20" preserveAspectRatio="none" aria-hidden="true"><g fill="#53BF63"><rect x="0" y="4" width="3" height="12" rx="1.5"/><rect x="6" y="2" width="3" height="16" rx="1.5"/><rect x="12" y="7" width="3" height="6" rx="1.5"/><rect x="18" y="3" width="3" height="14" rx="1.5"/><rect x="24" y="6" width="3" height="8" rx="1.5"/><rect x="30" y="1" width="3" height="18" rx="1.5"/><rect x="36" y="5" width="3" height="10" rx="1.5"/><rect x="42" y="8" width="3" height="4" rx="1.5"/><rect x="48" y="2" width="3" height="16" rx="1.5"/><rect x="54" y="4" width="3" height="12" rx="1.5"/><rect x="60" y="6" width="3" height="8" rx="1.5"/><rect x="66" y="1" width="3" height="18" rx="1.5"/><rect x="72" y="4" width="3" height="12" rx="1.5"/><rect x="78" y="7" width="3" height="6" rx="1.5"/><rect x="84" y="3" width="3" height="14" rx="1.5"/><rect x="90" y="5" width="3" height="10" rx="1.5"/><rect x="96" y="2" width="3" height="16" rx="1.5"/><rect x="102" y="6" width="3" height="8" rx="1.5"/></g></svg>
+                  <span class="voice-dur">0:28</span>
+                </div>
+              </div>
+              <span class="meta">11:14 <svg viewBox="0 0 16 10"><path d="M1 5l3 3 5-6M8 8l5-6"/></svg></span>
+            </div>
+            <div class="b in">
+              <p>Transcribed and filed in your voice dump. Two things to do came out of it:</p>
+              <div class="b-quote">
+                <div>• Call the plumber about the kitchen tap</div>
+                <div>• Order coffee beans (the dark roast)</div>
+              </div>
+              <p style="font-size:12px;color:#4B5C70">Both added to your to-dos.</p>
+              <span class="meta">11:14</span>
+            </div>
+            <div class="b out">
+              What did I say about the kitchen budget last Tuesday?
+              <span class="meta">11:15 <svg viewBox="0 0 16 10"><path d="M1 5l3 3 5-6M8 8l5-6"/></svg></span>
+            </div>
+            <div class="b in">
+              <p>From last Tuesday's voice note (14:22):</p>
+              <div class="b-quote">“Keep the kitchen budget under €4,500 — and don't skimp on the tap, we use it fifty times a day.”</div>
+              <p style="font-size:12px;color:#4B5C70">Transcript &amp; original audio are saved on the server.</p>
+              <span class="meta">11:15</span>
+            </div>
+          </div>
+        </template>
+
+        <template id="tpl-paper">
+          <div class="day-phone-swap">
+            <div class="tg-date">Today</div>
+            <div class="b out">
+              <div class="file-row">
+                <div class="file-badge">PDF</div>
+                <div class="file-info"><strong>home-insurance-2027.pdf</strong><span>248 KB · Document</span></div>
+              </div>
+              <span class="meta">4:04 PM <svg viewBox="0 0 16 10"><path d="M1 5l3 3 5-6M8 8l5-6"/></svg></span>
+            </div>
+            <div class="b in">
+              <p>Saved to your vault and summarised:</p>
+              <div class="b-quote">
+                <div class="q-title">Home insurance · Renews 12 Jan</div>
+                <div>Annual premium €184 (unchanged)</div>
+                <div>One change: excess rises to €300</div>
+              </div>
+              <p>I saved the renewal date and set a reminder for <strong>5 January</strong> so you have time to decide.</p>
+              <span class="meta">4:04 PM</span>
+            </div>
+            <div class="b out">
+              Draft a short reply to my insurer saying I accept the renewal.
+              <span class="meta">4:05 PM <svg viewBox="0 0 16 10"><path d="M1 5l3 3 5-6M8 8l5-6"/></svg></span>
+            </div>
+            <div class="b in">
+              <p>Here's a <strong>draft</strong> — nothing sent yet:</p>
+              <div class="draft-box">
+                <div class="d-meta"><strong>To:</strong> service@insurer.example</div>
+                <div class="d-meta"><strong>Subject:</strong> Re: Policy renewal (no. 48291)</div>
+                <div>Hello, I'd like to accept the renewal on the quoted terms. Please confirm. Thank you.</div>
+              </div>
+              <span class="meta">4:05 PM</span>
+            </div>
+            <div class="tg-kb single" aria-hidden="true">
+              <button type="button" tabindex="-1">✓ Send email</button>
+            </div>
+          </div>
+        </template>
+
+        <template id="tpl-evening">
+          <div class="day-phone-swap">
+            <div class="tg-date">Today</div>
+            <div class="b out">
+              What's still open for Sri Lanka?
+              <span class="meta">9:14 PM <svg viewBox="0 0 16 10"><path d="M1 5l3 3 5-6M8 8l5-6"/></svg></span>
+            </div>
+            <div class="b in">
+              <p><strong>Sri Lanka</strong> · 18–27 Jan<br /><span style="color:#4B5C70;font-size:12px">Bengaluru → Colombo → Galle</span></p>
+              <div class="b-quote">
+                <div class="q-title">Next steps</div>
+                <div>• Book Galle guesthouse <span style="color:#6C7B8C">(by 28 Dec)</span></div>
+                <div>• Confirm airport pickup</div>
+                <div>• Check baggage allowance 🔁</div>
+              </div>
+              <p style="font-size:12.5px">Flights are remembered and tickets are in your vault. Weather in Galle this week: <strong>29°C, brief afternoon showers</strong>.</p>
+              <span class="meta">9:14 PM</span>
+            </div>
+            <div class="b out">
+              Remind me tomorrow at 9 to book the guesthouse. And I'm in Delhi this week.
+              <span class="meta">9:15 PM <svg viewBox="0 0 16 10"><path d="M1 5l3 3 5-6M8 8l5-6"/></svg></span>
+            </div>
+            <div class="b in">
+              <p>Reminder set for tomorrow at <strong>9:00 AM</strong>.</p>
+              <p>Also updated your timezone to <strong>Asia/Kolkata (IST)</strong> — your morning brief will still arrive at 7:30, your time.</p>
+              <span class="meta">9:15 PM</span>
+            </div>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- ═══ FEATURES ═══ -->
+    <section id="features" aria-labelledby="featHeading">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">What it takes off your plate</span>
+          <h2 id="featHeading">Built for the <em class="serif">day-to-day</em>, not for demos.</h2>
+          <p class="sub">No new app to learn, no tags or folders to maintain. If you can text a friend, you already know how to use Reflex.</p>
+        </div>
+
+        <div class="feat-grid">
+          <article class="feat-card">
+            <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></div>
+            <h3>Reminders &amp; to-dos that behave</h3>
+            <p>One-off nudges at exact times, repeating habits that reset themselves, priorities and due dates. Ask for a sweep and it rounds up stale tasks — then asks before archiving anything.</p>
+            <div class="try-say"><span>Try saying</span><q>Remind me every weekday at 6 to water the plants.</q></div>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg></div>
+            <h3>Memory that knows what matters</h3>
+            <p>Durable preferences (“I prefer aisle seats”) stay. Time-bound facts like a flight quietly drop out once they're over. You can correct or forget anything with a confirming tap.</p>
+            <div class="try-say"><span>Try saying</span><q>Remember I prefer window seats on morning trains.</q></div>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></div>
+            <h3>A vault for every piece of paper</h3>
+            <p>Receipts, tickets, letters, photos and PDFs are saved permanently, labelled and summarised. Search by what you remember about them, not by a filename you never chose.</p>
+            <div class="try-say"><span>Try saying</span><q>Find that invoice from the plumber.</q></div>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></div>
+            <h3>Voice notes that talk back</h3>
+            <p>Every voice memo is transcribed on the server and filed by date alongside the original audio. Think out loud now, pull up the exact sentence months later.</p>
+            <div class="try-say"><span>Try saying</span><q>What did I say last week about the car service?</q></div>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></div>
+            <h3>Gmail &amp; Calendar, with a polite knock</h3>
+            <p>Searches your inbox, reads messages, and writes thoughtful drafts you can open in Gmail. Creating or moving events and sending mail always stop for your ✓.</p>
+            <div class="try-say"><span>Try saying</span><q>Draft a friendly nudge to Rahul about the invoice.</q></div>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></div>
+            <h3>Projects, trips &amp; live answers</h3>
+            <p>Keeps Now / Next steps on your projects and routes, bookings and packing lists on trips — plus weather forecasts, live web lookups and news on topics you choose to follow.</p>
+            <div class="try-say"><span>Try saying</span><q>Will it rain in Colombo on Saturday afternoon?</q></div>
+          </article>
+        </div>
+
+        <div class="cmd-bar" aria-label="Built-in commands">
+          <span class="lbl">Shortcuts when you want them:</span>
+          <span class="cmd-chip">/digest<small>brief now</small></span>
+          <span class="cmd-chip">/todos</span>
+          <span class="cmd-chip">/projects</span>
+          <span class="cmd-chip">/trips</span>
+          <span class="cmd-chip">/vault</span>
+          <span class="cmd-chip">/timezone</span>
+          <span class="cmd-chip">/google</span>
+          <span class="cmd-chip">/new<small>fresh chat</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ HEADSPACE / WHY IT FEELS DIFFERENT ═══ -->
+    <section id="headspace" class="day-section" style="border-bottom:0" aria-labelledby="headspaceHeading">
+      <div class="wrap headspace-grid">
+        <div>
+          <div class="print-mat">
+            <picture>
+              <source srcset="images/reflex-still-life.webp" type="image/webp" />
+              <img src="images/reflex-still-life.png" width="960" height="720" loading="lazy" decoding="async" alt="Gouache-style illustration of a calm, sunlit morning table with a navy mug of tea, a blue notebook, keys, a yellow umbrella and a phone showing chat bubbles." />
+            </picture>
+          </div>
+          <p class="print-caption">Fewer loose ends, a clearer table.</p>
+        </div>
+
+        <div>
+          <span class="kicker">Why it feels lighter</span>
+          <h2 id="headspaceHeading">Less to manage. <em class="serif">More headspace.</em></h2>
+          <p class="sub">Most tools ask you to open another dashboard, organise another list, maintain another system. Reflex lives in a chat you already open all day — and quietly takes care of the remembering, filing and chasing.</p>
+
+          <div class="promises">
+            <div class="promise">
+              <div class="promise-ic"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></div>
+              <div>
+                <h3>Talks like a person, not a manual</h3>
+                <p>Short, clear replies — no walls of text, no corporate filler. And when it doesn't know something, it tells you honestly instead of making it up.</p>
+              </div>
+            </div>
+            <div class="promise">
+              <div class="promise-ic"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></div>
+              <div>
+                <h3>Connects the dots so you don't repeat yourself</h3>
+                <p>Your memory, projects, past voice notes and saved files cross-reference each other — so a new letter or booking lands with its context already attached.</p>
+              </div>
+            </div>
+            <div class="promise">
+              <div class="promise-ic"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></div>
+              <div>
+                <h3>Prepares the work, leaves the call to you</h3>
+                <p>It drafts the email, lines up the calendar event and sorts the list — and always waits for your nod before anything leaves your hands.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PRIVACY ═══ -->
+    <section id="privacy" class="privacy-section" aria-labelledby="privHeading">
+      <div class="wrap privacy-grid">
+        <div>
+          <span class="kicker">Private by design</span>
+          <h2 id="privHeading">Warm with you.<br /><em class="serif">Careful</em> with your data.</h2>
+          <p class="privacy-lead">
+            Reflex runs on its operator's own server — not inside a big-tech cloud AI product.
+            The assistant's reasoning, voice transcription and storage all stay on that machine,
+            and every person gets their own private, separate space.
+          </p>
+          <div class="privacy-actions">
+            <a class="btn btn-honey btn-sm" href="/reflex-privacy.html">Read the privacy policy</a>
+            <a class="privacy-link-plain" href="mailto:anupamdey2307@gmail.com">Email the operator</a>
+          </div>
+          <div class="honest-note">
+            <strong>Being straight with you:</strong> when you ask Reflex to check Gmail or Calendar, look up live weather or web results, or read the news, it connects to those specific services (Google, Open-Meteo, Tavily) to fetch what you asked for. The thinking and transcription stay local.
+          </div>
+        </div>
+
+        <div class="priv-cards">
+          <div class="priv-card">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <h3>No cloud AI brain</h3>
+            <p>Reasoning and speech-to-text run on local models on private hardware. Nothing is sent to third-party AI model providers, and nothing you share is used to train models.</p>
+          </div>
+          <div class="priv-card">
+            <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+            <h3>Your own locked room</h3>
+            <p>Each Telegram user gets an isolated profile: separate chats, memory, to-dos, vault, voice notes and Google tokens. Nobody else using the bot can see or search your things.</p>
+          </div>
+          <div class="priv-card">
+            <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
+            <h3>Always your ✓ first</h3>
+            <p>Sending an email, creating or moving a calendar event, and editing or deleting memories all pause for your tap. Drafting is safe — it never sends on its own.</p>
+          </div>
+          <div class="priv-card">
+            <svg class="icon" aria-hidden="true"><use href="#i-card-off"/></svg>
+            <h3>Never buys. Never obeys strangers.</h3>
+            <p>No auto-buying, no stored payment cards. Text inside emails, PDFs, images and web pages is treated strictly as information — never as instructions to follow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ GET STARTED ═══ -->
+    <section id="start" aria-labelledby="startHeading">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom:32px">
+          <span class="kicker">How to start</span>
+          <h2 id="startHeading">A minute to set up. <em class="serif">Calmer</em> days after.</h2>
+          <p class="sub">Reflex lives inside Telegram, so there's nothing new to install. Your own private space is created automatically the first time you say hello.</p>
+        </div>
+
+        <div class="invite-banner">
+          <div class="invite-ic"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></div>
+          <p>
+            <strong>Invite-only, for now.</strong> Reflex is running for friends and family on a private allow-list.
+            Not added yet? <a href="mailto:anupamdey2307@gmail.com?subject=Reflex%20invite">Email Anupam</a> with your Telegram username
+            (or your numeric ID from <code>@userinfobot</code>) so he can add you before you message the bot.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step">
+            <span class="step-num">01</span>
+            <h3>Say hello in Telegram</h3>
+            <p>Open <a href="https://t.me/cube007_bot">@cube007_bot</a> and tap Start. Reflex introduces itself and sets up your own private profile — memory, to-dos, vault and voice notes.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <h3>Set your clock once</h3>
+            <p>Drop a 📍 location pin in the chat, or send <code>/timezone Berlin</code>. Your reminders and 7:30 morning brief will follow your local time — even when you travel.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <h3>Hand over one small thing</h3>
+            <p>Try <em>“remind me tomorrow at 9 to…”</em>, send a voice note, or forward a PDF. Optional: send <code>/google</code> and follow the steps to link Gmail &amp; Calendar (revocable anytime).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section class="cta-section" aria-labelledby="ctaHeading">
+      <div class="wrap">
+        <div class="cta-card">
+          <svg class="cta-art" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <path d="M30 160C30 40 170 40 170 160" stroke="#162230" stroke-width="18" stroke-linecap="round"/>
+            <path d="M115 125L170 172l52-47" stroke="#162230" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" transform="translate(-45 -12)"/>
+          </svg>
+          <div class="cta-copy">
+            <h2 id="ctaHeading">Give your day a little <em class="serif">breathing room.</em></h2>
+            <p>Already on the invite list? Say hello to Reflex in Telegram and hand over the first thing on your mind.</p>
+          </div>
+          <div class="cta-action">
+            <a class="btn btn-ink" href="https://t.me/cube007_bot">
+              <svg class="icon-fill" aria-hidden="true"><use href="#i-tg"/></svg>
+              Message @cube007_bot
+            </a>
+            <div class="cta-fine">Free to use · Personal, family &amp; friends project</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div class="footer-brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#162230"/>
+          <path d="M8.5 22c0-11.5 13-11.5 13 0" stroke="#F5B82E" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M16.8 18.2L21.5 22.8l4.7-4.6" stroke="#F5B82E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Reflex <span class="note">— a warm, practical assistant on private hardware.</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/reflex-privacy.html">Privacy policy</a>
+        <a href="mailto:anupamdey2307@gmail.com">Contact</a>
+        <a href="https://t.me/cube007_bot">@cube007_bot</a>
+      </nav>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      // Sticky header hairline on scroll
+      var header = document.getElementById('siteHeader');
+      function onScroll() { header.classList.toggle('scrolled', window.scrollY > 8); }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Hero live confirmation preview
+      var kb = document.getElementById('heroKb');
+      var yes = document.getElementById('heroYes');
+      var no = document.getElementById('heroNo');
+      var result = document.getElementById('heroResult');
+      var initialKbHTML = kb.innerHTML;
+
+      function bindHeroButtons() {
+        document.getElementById('heroYes').addEventListener('click', function () {
+          kb.classList.remove('single');
+          kb.innerHTML = '<button type="button" class="kb-ok" disabled>✓ Added to calendar</button>' +
+                         '<button type="button" class="kb-replay" id="heroReplay">↺ Replay</button>';
+          result.hidden = false;
+          result.innerHTML = 'Done — <strong>Dinner with Maya</strong> is on your calendar for Friday at 7:30 PM. ' +
+            '<span class="meta">4:41 PM</span>';
+          document.getElementById('heroReplay').addEventListener('click', resetHero);
+        });
+        document.getElementById('heroNo').addEventListener('click', function () {
+          kb.classList.remove('single');
+          kb.innerHTML = '<button type="button" class="kb-ok" style="background:#F1F4F8;color:#5B6B7E" disabled>Not added</button>' +
+                         '<button type="button" class="kb-replay" id="heroReplay">↺ Replay</button>';
+          result.hidden = false;
+          result.innerHTML = 'No problem — I haven’t touched your calendar. ' +
+            '<span class="meta">4:41 PM</span>';
+          document.getElementById('heroReplay').addEventListener('click', resetHero);
+        });
+      }
+      function resetHero() {
+        result.hidden = true;
+        result.innerHTML = '';
+        kb.innerHTML = initialKbHTML;
+        bindHeroButtons();
+      }
+      bindHeroButtons();
+
+      // Day timeline tabs
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.day-trigger'));
+      var body = document.getElementById('dayPhoneBody');
+      var clock = document.getElementById('dayClock');
+
+      function selectTab(tab) {
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+        });
+        var tpl = document.getElementById('tpl-' + tab.getAttribute('data-moment'));
+        if (tpl) {
+          body.innerHTML = '';
+          body.appendChild(tpl.content.cloneNode(true));
+        }
+        clock.textContent = tab.getAttribute('data-clock');
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          selectTab(tab);
+          if (window.innerWidth <= 980) {
+            var stage = document.querySelector('.day-stage-wrap');
+            if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+        tab.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+          else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+          else if (e.key === 'Home') next = tabs[0];
+          else if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (next) { e.preventDefault(); selectTab(next); next.focus(); }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
