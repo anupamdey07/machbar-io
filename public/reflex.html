@@ -6,9 +6,17 @@
   <title>Reflex — Everyday life, handled. Your mind, lighter.</title>
   <meta name="description" content="Reflex is a warm, practical personal assistant in Telegram that lightens your day-to-day load: reminders, to-dos, voice notes, a searchable vault, memory, and Gmail & Calendar with your approval. Private and self-hosted." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Reflex — A lighter mind for busy days" />
-  <meta property="og:description" content="A friendly, practical assistant in Telegram that takes the small stuff off your hands — and keeps your data on private hardware." />
+  <meta property="og:title" content="Reflex — Your day, a little lighter." />
+  <meta property="og:description" content="A friendly, practical assistant in Telegram that takes the small stuff off your hands — projects, trips, a dump-it-in vault, and everyday reminders. Private and self-hosted." />
   <meta property="og:url" content="https://machbar.tech/reflex.html" />
+  <meta property="og:image" content="https://machbar.tech/images/reflex-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Reflex — Your day, a little lighter." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reflex — Your day, a little lighter." />
+  <meta name="twitter:description" content="A warm, practical assistant in Telegram that takes the small stuff off your hands." />
+  <meta name="twitter:image" content="https://machbar.tech/images/reflex-og.png" />
   <meta name="theme-color" content="#162230" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162230'/%3E%3Cpath d='M8.5 22c0-11.5 13-11.5 13 0' stroke='%23F5B82E' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M16.8 18.2L21.5 22.8l4.7-4.6' stroke='%23F5B82E' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -358,6 +366,74 @@
     }
     .day-tags span code { font-family: var(--font-mono); font-size: .72rem; color: var(--blue-dark); }
 
+    /* ── Three engines ────────────────────────────────────── */
+    .engines-section { padding: 96px 0 0; }
+    .engines-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 44px; }
+    .engine-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 24px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 14px 34px -26px rgba(22, 34, 48, .18);
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .engine-card:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: var(--shadow-soft); }
+    .engine-visual {
+      height: 206px; background: var(--paper); border-bottom: 1px solid #ECE8DD;
+      display: flex; align-items: center; justify-content: center; padding: 16px; overflow: hidden;
+    }
+    .engine-body { padding: 24px 24px 20px; display: flex; flex-direction: column; flex: 1; }
+    .engine-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+    .engine-title-row h3 { margin: 0; font-size: 1.24rem; font-weight: 700; letter-spacing: -.022em; }
+    .engine-cmd { font-family: var(--font-mono); font-size: .75rem; font-weight: 600; color: var(--blue-dark); background: var(--blue-soft); padding: 3px 9px; border-radius: 7px; }
+    .engine-tag { font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; color: var(--blue); margin: 0 0 10px; line-height: 1.3; }
+    .engine-card:nth-child(3) .engine-tag { color: var(--honey-deep); }
+    .engine-desc { font-size: .93rem; line-height: 1.65; color: var(--ink-2); margin: 0 0 18px; }
+    .engine-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: .8rem; color: var(--ink-3); }
+
+    /* Mini UI: STATUS.md card */
+    .status-mini {
+      width: 100%; max-width: 272px; background: #fff; border: 1px solid #E1E8F0; border-radius: 13px;
+      padding: 12px 14px; box-shadow: 0 10px 24px -16px rgba(22, 34, 48, .2); transform: rotate(-1.2deg);
+      font-size: 11.5px; line-height: 1.4; color: var(--ink);
+    }
+    .sm-head { display: flex; align-items: center; gap: 6px; }
+    .sm-head svg { width: 13px; height: 13px; color: var(--blue); }
+    .sm-head strong { font-size: 12px; font-weight: 700; flex: 1; min-width: 0; }
+    .sm-file { font-family: var(--font-mono); font-size: 9px; color: var(--ink-3); }
+    .sm-sync { display: flex; align-items: center; gap: 5px; font-size: 9.5px; color: #4E7D58; margin: 4px 0 8px 19px; font-weight: 500; }
+    .sm-sync::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #4EB257; }
+    .sm-div { border-top: 1px dashed #E6ECF2; margin: 0 0 8px; }
+    .sm-row { display: flex; align-items: center; gap: 7px; margin-top: 5px; font-size: 11.2px; }
+    .sm-pill { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; background: var(--blue-soft); color: var(--blue-dark); padding: 2px 6px; border-radius: 4px; }
+    .sm-pill.next { background: var(--honey-soft); color: var(--honey-deep); }
+    .sm-check { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid #B8C5D4; display: inline-block; flex-shrink: 0; }
+    .sm-check.done { background: var(--blue); border-color: var(--blue); position: relative; }
+    .sm-check.done::after { content: ""; position: absolute; left: 2.5px; top: 0.5px; width: 3px; height: 6px; border: solid #fff; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+    .sm-done-txt { color: #8B98A8; text-decoration: line-through; }
+
+    /* Mini UI: Vault drop & classify */
+    .vault-mini { width: 100%; max-width: 280px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .vm-inputs { display: flex; gap: 6px; }
+    .vm-chip {
+      background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 4px 8px;
+      font-size: 10.5px; font-weight: 600; color: var(--ink-2); display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: 0 2px 4px rgba(22, 34, 48, .04);
+    }
+    .vm-chip svg { width: 12px; height: 12px; color: var(--blue); }
+    .vm-pdf { background: #E85D44; color: #fff; font-size: 8px; font-weight: 800; padding: 1px 3px; border-radius: 2.5px; letter-spacing: .03em; }
+    .vm-arrow { display: flex; align-items: center; gap: 5px; font-size: 9.8px; font-weight: 600; color: var(--blue); }
+    .vm-arrow svg { width: 11px; height: 11px; }
+    .vm-out { width: 100%; display: flex; flex-direction: column; gap: 5px; }
+    .vm-card {
+      background: #fff; border: 1px solid #E4EAF1; border-left: 3px solid var(--blue); border-radius: 8px;
+      padding: 5px 10px; box-shadow: 0 3px 8px -6px rgba(22, 34, 48, .12); line-height: 1.35;
+    }
+    .vm-card.honey { border-left-color: var(--honey); }
+    .vm-card .t { font-size: 11px; font-weight: 700; color: var(--ink); display: block; }
+    .vm-card .s { font-size: 9.8px; color: var(--ink-3); display: block; }
+
+    .trips-pic { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+    .trips-pic img { height: 100%; width: 100%; object-fit: contain; }
+
     /* ── Features ─────────────────────────────────────────── */
     .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .feat-card {
@@ -497,6 +573,7 @@
       .day-grid { grid-template-columns: 1fr; gap: 40px; }
       .day-stage-wrap { order: 2; max-width: 380px; }
       .day-copy-col { order: 1; }
+      .engines-grid { grid-template-columns: 1fr; max-width: 470px; margin-left: auto; margin-right: auto; }
       .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .headspace-grid { grid-template-columns: 1fr; gap: 44px; }
       .privacy-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -554,6 +631,7 @@
       <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
       <symbol id="i-card-off" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="3" y1="3" x2="21" y2="21"/></symbol>
       <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
       <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
       <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
       <symbol id="i-arrow-down" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="5 12 12 19 19 12"/></symbol>
@@ -572,7 +650,7 @@
       </a>
       <nav class="nav-links" aria-label="Page sections">
         <a href="#day">A day with Reflex</a>
-        <a href="#features">What it handles</a>
+        <a href="#engines">What it handles</a>
         <a href="#privacy">Privacy</a>
         <a href="#start">How to start</a>
       </nav>
@@ -970,13 +1048,88 @@
       </div>
     </section>
 
-    <!-- ═══ FEATURES ═══ -->
-    <section id="features" aria-labelledby="featHeading">
+    <!-- ═══ THREE ENGINES ═══ -->
+    <section id="engines" class="engines-section" aria-labelledby="enginesHeading">
       <div class="wrap">
-        <div class="sec-head">
-          <span class="kicker">What it takes off your plate</span>
-          <h2 id="featHeading">Built for the <em class="serif">day-to-day</em>, not for demos.</h2>
-          <p class="sub">No new app to learn, no tags or folders to maintain. If you can text a friend, you already know how to use Reflex.</p>
+        <div style="max-width: 680px">
+          <span class="kicker">Three functional engines</span>
+          <h2 id="enginesHeading">Three quiet engines. <em class="serif">One easy chat.</em></h2>
+          <p class="sub">You just message Reflex like a friend. Underneath, three focused systems keep your projects moving, your trips sorted and everything you send neatly filed away.</p>
+        </div>
+
+        <div class="engines-grid">
+          <!-- Engine 1: Projects -->
+          <article class="engine-card">
+            <div class="engine-visual" aria-hidden="true">
+              <div class="status-mini">
+                <div class="sm-head">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                  <strong>Kitchen renovation</strong><span class="sm-file">STATUS.md</span>
+                </div>
+                <div class="sm-sync">Synced 2 min ago</div>
+                <div class="sm-div"></div>
+                <div class="sm-row"><span class="sm-pill">Now</span><span style="font-weight:600">Comparing tap quotes</span></div>
+                <div class="sm-row"><span class="sm-pill next">Next</span><span style="display:flex;align-items:center;gap:6px"><span class="sm-check done"></span><span class="sm-done-txt">Choose tiles</span></span></div>
+                <div class="sm-row"><span style="width:38px"></span><span style="display:flex;align-items:center;gap:6px"><span class="sm-check"></span><span>Book plumber (Fri)</span></span></div>
+              </div>
+            </div>
+            <div class="engine-body">
+              <div class="engine-title-row"><h3>Projects</h3><span class="engine-cmd">/projects</span></div>
+              <p class="engine-tag">Everything in motion, tracked.</p>
+              <p class="engine-desc">Each project keeps a live status page — Now, Next steps, Decisions and Links — synced from its <code style="font-family:var(--font-mono);font-size:.84rem;background:var(--paper-alt);padding:1px 5px;border-radius:4px">STATUS.md</code> and tied to real to-dos. Ask what's happening and get where things actually stand, not a guess.</p>
+              <div class="engine-foot">Auto-syncs every 15 min · Linked to-dos</div>
+            </div>
+          </article>
+
+          <!-- Engine 2: Trips -->
+          <article class="engine-card">
+            <div class="engine-visual">
+              <picture class="trips-pic">
+                <source srcset="images/reflex-trips.webp" type="image/webp" />
+                <img src="images/reflex-trips.png" width="960" height="640" loading="lazy" decoding="async" alt="Flat-lay illustration of travel essentials: navy zip pouch, passport, folded map, yellow luggage tag, sunglasses and water bottle." />
+              </picture>
+            </div>
+            <div class="engine-body">
+              <div class="engine-title-row"><h3>Trips</h3><span class="engine-cmd">/trips</span></div>
+              <p class="engine-tag">From packing list to landing.</p>
+              <p class="engine-desc">Dates, route, next steps and decisions stay together in one trip card — with your booked flights remembered, tickets in your vault, packing to-dos grouped under the trip, and weather and local time ready when you move.</p>
+              <div class="engine-foot">Dates &amp; route · Linked to-dos · Booked flights</div>
+            </div>
+          </article>
+
+          <!-- Engine 3: The Vault (Letterbox-style drop & classify) -->
+          <article class="engine-card">
+            <div class="engine-visual" aria-hidden="true">
+              <div class="vault-mini">
+                <div class="vm-inputs">
+                  <span class="vm-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/></svg>voice</span>
+                  <span class="vm-chip"><span class="vm-pdf">PDF</span>document</span>
+                  <span class="vm-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>photo</span>
+                </div>
+                <div class="vm-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14m0 0-5-5m5 5 5-5"/></svg>classifies, labels &amp; summarises</div>
+                <div class="vm-out">
+                  <div class="vm-card"><span class="t">Flight receipt · Kolkata → Colombo</span><span class="s">Booked for 30 Dec — dates remembered</span></div>
+                  <div class="vm-card honey"><span class="t">Insurance renewal letter</span><span class="s">Renews 12 Jan · PDF saved &amp; searchable</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="engine-body">
+              <div class="engine-title-row"><h3>The Vault</h3><span class="engine-cmd">/vault</span></div>
+              <p class="engine-tag">Dump it in. Find it in seconds.</p>
+              <p class="engine-desc">Like a <strong>letterbox for your digital life</strong>: drop in voice notes, PDFs, images and receipts — no folders to name. Reflex reads, classifies, categorises and summarises everything, so finding it later is one question away.</p>
+              <div class="engine-foot">Full-text searchable · Original files kept forever</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FEATURES ═══ -->
+    <section id="features" style="padding-top: 64px" aria-labelledby="featHeading">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom: 32px">
+          <h2 id="featHeading" style="font-size: clamp(1.45rem, 2.6vw, 1.85rem); margin-bottom: 8px">Everyday help, <em class="serif">one message away</em></h2>
+          <p class="sub" style="font-size: .98rem">Alongside those three engines, Reflex takes care of the small interruptions — no folders, tags or new app to learn.</p>
         </div>
 
         <div class="feat-grid">
@@ -995,10 +1148,10 @@
           </article>
 
           <article class="feat-card">
-            <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></div>
-            <h3>A vault for every piece of paper</h3>
-            <p>Receipts, tickets, letters, photos and PDFs are saved permanently, labelled and summarised. Search by what you remember about them, not by a filename you never chose.</p>
-            <div class="try-say"><span>Try saying</span><q>Find that invoice from the plumber.</q></div>
+            <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></div>
+            <h3>Weather, web &amp; your news</h3>
+            <p>A quick forecast before you head out, live web answers for things that change, and headlines on topics you choose to follow — without opening five different apps.</p>
+            <div class="try-say"><span>Try saying</span><q>Follow Berlin tech news and show me today's brief.</q></div>
           </article>
 
           <article class="feat-card">
@@ -1016,10 +1169,10 @@
           </article>
 
           <article class="feat-card">
-            <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></div>
-            <h3>Projects, trips &amp; live answers</h3>
-            <p>Keeps Now / Next steps on your projects and routes, bookings and packing lists on trips — plus weather forecasts, live web lookups and news on topics you choose to follow.</p>
-            <div class="try-say"><span>Try saying</span><q>Will it rain in Colombo on Saturday afternoon?</q></div>
+            <div class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div>
+            <h3>A clock that travels with you</h3>
+            <p>Drop a 📍 location pin or say you're in a new city. Reminders, "tomorrow" and your 7:30 morning brief follow your local time — not the server's clock.</p>
+            <div class="try-say"><span>Try saying</span><q>I just landed in Colombo — switch to local time.</q></div>
           </article>
         </div>
 
