@@ -9,25 +9,28 @@ const KV_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST
 const BRIDGE_KEY = process.env.REFLEX_OAUTH_BRIDGE_KEY || '';
 const BOT = 'cube007_bot';
 
-async function kvPipeline(cmds) {
-  const r = await fetch(`${KV_URL}/pipeline`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${KV_TOKEN}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(cmds),
+async function kvCall(path, method = 'GET') {
+  const r = await fetch(`${KV_URL.replace(/\/$/, '')}/${path}`, {
+    method,
+    headers: { Authorization: `Bearer ${KV_TOKEN}` },
   });
   if (!r.ok) throw new Error(`kv ${r.status}`);
-  const out = await r.json();
-  return out.map(x => x && x.result);
+  const j = await r.json();
+  return j && j.result;
 }
 
 async function store(id, value, ttlSec) {
-  if (KV_URL && KV_TOKEN) { await kvPipeline([['SET', id, value, 'EX', ttlSec]]); return; }
+  if (KV_URL && KV_TOKEN) {
+    await kvCall(`set/${encodeURIComponent(id)}/${encodeURIComponent(value)}?EX=${ttlSec}`, 'POST');
+    return;
+  }
   mem.set(id, { v: value, exp: Date.now() + ttlSec * 1000 });
 }
 
 async function take(id) {
   if (KV_URL && KV_TOKEN) {
-    const [v] = await kvPipeline([['GET', id], ['DEL', id]]);
+    const v = await kvCall(`get/${encodeURIComponent(id)}`);
+    await kvCall(`del/${encodeURIComponent(id)}`, 'POST');
     return v || null;
   }
   const it = mem.get(id); mem.delete(id);
@@ -61,6 +64,11 @@ export default async function handler(req, res) {
     const state = first(q.state);
     const error = first(q.error);
     const key = first(q.key);
+
+    if (first(q.debug) && (!BRIDGE_KEY || key === BRIDGE_KEY)) {
+      res.status(200).json({ kv: !!(KV_URL && KV_TOKEN), bridgeKey: !!BRIDGE_KEY });
+      return;
+    }
 
     // 1) bot exchange mode: ?id=...&key=...
     if (id && !code) {
