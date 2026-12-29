@@ -68,7 +68,7 @@ export default async function handler(req, res) {
         res.status(403).json({ error: 'forbidden' });
         return;
       }
-      const raw = await take(`reflex:oauth:${id}`);
+      const raw = await take(`reflex:oauth:${String(id).replace(/^g_/, '')}`);
       if (!raw) {
         res.status(404).json({ error: 'expired' });
         return;
