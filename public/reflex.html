@@ -18,7 +18,9 @@
   <meta name="twitter:description" content="A warm, practical assistant in Telegram that takes the small stuff off your hands." />
   <meta name="twitter:image" content="https://machbar.tech/images/reflex-og.png" />
   <meta name="theme-color" content="#162230" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162230'/%3E%3Cpath d='M8.5 22c0-11.5 13-11.5 13 0' stroke='%23F5B82E' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M16.8 18.2L21.5 22.8l4.7-4.6' stroke='%23F5B82E' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="/images/reflex-icon.svg" />
+  <link rel="alternate icon" type="image/png" sizes="32x32" href="/images/reflex-icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/reflex-icon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -188,11 +190,11 @@
     }
     .tg-back { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .95; }
     .tg-avatar {
-      width: 36px; height: 36px; border-radius: 50%; background: var(--ink);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      box-shadow: 0 0 0 2px rgba(255,255,255,.22);
+      width: 36px; height: 36px; border-radius: 50%; background: #1B6DE0;
+      overflow: hidden; flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(255,255,255,.28);
     }
-    .tg-avatar svg { width: 24px; height: 24px; }
+    .tg-avatar svg { width: 100%; height: 100%; display: block; }
     .tg-peer { display: flex; flex-direction: column; line-height: 1.2; flex: 1; min-width: 0; }
     .tg-peer strong { font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
     .tg-peer span { font-size: 11px; color: rgba(255,255,255,.82); }
@@ -621,10 +623,10 @@
   <header class="site-header" id="siteHeader">
     <div class="wrap nav-bar">
       <a class="brand" href="/reflex.html" aria-label="Reflex home">
-        <svg viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="9" fill="#162230"/>
-          <path d="M8.5 22c0-11.5 13-11.5 13 0" stroke="#F5B82E" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <path d="M16.8 18.2L21.5 22.8l4.7-4.6" stroke="#F5B82E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#1B6DE0"/>
+          <path d="M17 40.5c0-15.5 30-15.5 30 0" stroke="#FFFFFF" stroke-width="7.2" fill="none" stroke-linecap="round"/>
+          <path d="M39.5 34L47 41.5L54.5 34" stroke="#F5B82E" stroke-width="7.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         Reflex
       </a>
@@ -707,7 +709,7 @@
               <div class="tg-header">
                 <svg class="tg-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
                 <div class="tg-avatar" aria-hidden="true">
-                  <svg viewBox="0 0 32 32"><path d="M8.5 22c0-11.5 13-11.5 13 0" stroke="#F5B82E" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M16.8 18.2L21.5 22.8l4.7-4.6" stroke="#F5B82E" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1B6DE0"/><path d="M17 40.5c0-15.5 30-15.5 30 0" stroke="#FFFFFF" stroke-width="7.2" fill="none" stroke-linecap="round"/><path d="M39.5 34L47 41.5L54.5 34" stroke="#F5B82E" stroke-width="7.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </div>
                 <div class="tg-peer"><strong>Reflex</strong><span>bot</span></div>
                 <div class="tg-head-right" aria-hidden="true">
@@ -805,7 +807,7 @@
                 <div class="tg-header">
                   <svg class="tg-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
                   <div class="tg-avatar" aria-hidden="true">
-                    <svg viewBox="0 0 32 32"><path d="M8.5 22c0-11.5 13-11.5 13 0" stroke="#F5B82E" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M16.8 18.2L21.5 22.8l4.7-4.6" stroke="#F5B82E" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1B6DE0"/><path d="M17 40.5c0-15.5 30-15.5 30 0" stroke="#FFFFFF" stroke-width="7.2" fill="none" stroke-linecap="round"/><path d="M39.5 34L47 41.5L54.5 34" stroke="#F5B82E" stroke-width="7.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </div>
                   <div class="tg-peer"><strong>Reflex</strong><span>bot</span></div>
                   <div class="tg-head-right" aria-hidden="true">
@@ -1303,10 +1305,10 @@
   <footer class="site-footer">
     <div class="wrap footer-row">
       <div class="footer-brand">
-        <svg viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="9" fill="#162230"/>
-          <path d="M8.5 22c0-11.5 13-11.5 13 0" stroke="#F5B82E" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <path d="M16.8 18.2L21.5 22.8l4.7-4.6" stroke="#F5B82E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#1B6DE0"/>
+          <path d="M17 40.5c0-15.5 30-15.5 30 0" stroke="#FFFFFF" stroke-width="7.2" fill="none" stroke-linecap="round"/>
+          <path d="M39.5 34L47 41.5L54.5 34" stroke="#F5B82E" stroke-width="7.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         Reflex <span class="note">— a warm, practical assistant on private hardware.</span>
       </div>

@@ -3,7 +3,9 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/images/robot-logo.png" />
+  <link rel="icon" type="image/svg+xml" href="/images/machbar-icon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/machbar-favicon-32.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <meta name="description"
     content="machbar.io | Smart Hardware, Made Possible. The onramp from curiosity to your first hardware project." />
@@ -49,7 +51,13 @@
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#F8F9FA;font-family:Inter,system-ui,sans-serif;color:#2D4A3E;gap:16px">
+      <img src="/icon-192.png" width="72" height="72" alt="machbar.tech" style="border-radius:18px;box-shadow:0 8px 24px rgba(45,74,62,.16)" />
+      <div style="width:28px;height:28px;border:3px solid #d7e2d9;border-top-color:#E8734A;border-radius:50%;animation:mb-spin .8s linear infinite"></div>
+      <style>@keyframes mb-spin{to{transform:rotate(360deg)}}</style>
+    </div>
+  </div>
   <script type="module" src="/src/main.tsx"></script>
   <script>
     if ('serviceWorker' in navigator) {

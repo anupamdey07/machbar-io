@@ -40,19 +40,36 @@ async function take(id) {
 
 function page(title, tgUrl) {
   const refresh = tgUrl ? `<meta http-equiv="refresh" content="0;url=${tgUrl}">` : '';
-  const btn = tgUrl
-    ? `<a class="btn" href="${tgUrl}">Open Telegram to finish</a>`
-    : `<a class="btn" href="https://t.me/${BOT}">Open Telegram</a>`;
-  return `<!doctype html><html><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">${refresh}
+  const btnLabel = tgUrl ? 'Open Telegram to finish' : 'Open Telegram';
+  const btnHref = tgUrl || `https://t.me/${BOT}`;
+  const logo = `<svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1B6DE0"/><path d="M17 40.5c0-15.5 30-15.5 30 0" stroke="#FFFFFF" stroke-width="7.2" fill="none" stroke-linecap="round"/><path d="M39.5 34L47 41.5L54.5 34" stroke="#F5B82E" stroke-width="7.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const plane = `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>`;
+  const loader = tgUrl ? `<div class="bar" aria-hidden="true"><span></span></div>` : '';
+  const fine = tgUrl ? `<p class="fine">If Telegram doesn't open automatically, tap the button above.</p>` : '';
+  const btn = `<a class="btn" href="${btnHref}">${plane}${btnLabel}</a>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FCFBF7">${refresh}
 <title>Reflex — Google</title>
-<style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0f172a;color:#e2e8f0;
-display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;padding:24px}
-.card{max-width:420px;text-align:center;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:28px}
-h1{font-size:20px;margin:0 0 10px}p{color:#94a3b8;line-height:1.5;margin:0 0 20px}
-.btn{display:inline-block;background:#38bdf8;color:#0f172a;text-decoration:none;font-weight:600;
-padding:12px 20px;border-radius:10px}</style></head>
-<body><div class="card"><h1>Reflex</h1><p>${title}</p>${btn}</div></body></html>`;
+<link rel="icon" type="image/svg+xml" href="/images/reflex-icon.svg">
+<link rel="alternate icon" type="image/png" sizes="32x32" href="/images/reflex-icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/reflex-icon-180.png">
+<style>
+body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#FCFBF7;color:#162230;
+display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;padding:24px;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+.card{max-width:400px;width:100%;text-align:center;background:#fff;border:1px solid #E3E8EF;border-radius:24px;padding:34px 30px 30px;box-shadow:0 24px 48px -28px rgba(22,34,48,.16);display:flex;flex-direction:column;align-items:center;gap:16px}
+h1{font-size:25px;font-weight:700;letter-spacing:-.03em;margin:0;color:#162230}
+.msg{color:#3E4C5E;font-size:15px;line-height:1.6;margin:0}
+.bar{width:140px;height:4px;background:#EAF2FE;border-radius:999px;overflow:hidden;position:relative;margin:2px 0}
+.bar span{position:absolute;top:0;left:0;height:100%;width:45%;background:#1B6DE0;border-radius:999px;animation:slide 1.1s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#1B6DE0;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:12px;transition:background .15s}
+.btn:hover{background:#1457BC}
+.fine{color:#6B7787;font-size:12.5px;line-height:1.5;margin:-4px 0 0}
+@media (prefers-reduced-motion:reduce){.bar span{animation:none;width:100%}}
+</style></head>
+<body><div class="card">${logo}<h1>Reflex</h1><p class="msg">${title}</p>${loader}${btn}${fine}</div></body></html>`;
 }
 
 export default async function handler(req, res) {
@@ -88,6 +105,7 @@ export default async function handler(req, res) {
 
     // 2) Google redirect mode: ?code=...&state=...
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Cache-Control', 'no-store');
     if (error) {
       res.status(200).send(page('Google sign-in was cancelled or failed. Go back to Telegram and send /google to try again.', null));
