@@ -484,6 +484,16 @@ export default function Header() {
                             >
                                 Profile
                             </Link>
+                            <a
+                                href="/reflex.html"
+                                onClick={() => setIsMobileMenuOpen(false)}
+                                aria-label="Reflex — personal assistant"
+                                className="flex items-center gap-2 mt-1 pt-3 border-t border-background-light text-xs font-medium text-charcoal/50 hover:text-primary transition-colors"
+                            >
+                                <img src="/images/reflex-icon.svg" alt="" className="w-4 h-4" />
+                                <span>Reflex — personal assistant</span>
+                                <span className="ml-auto text-charcoal/30">↗</span>
+                            </a>
                         </nav>
                     </div>
                 </motion.div>

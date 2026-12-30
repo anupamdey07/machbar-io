@@ -133,6 +133,9 @@ export default function Footer() {
                             © {currentYear} machbar.io. All rights reserved.
                         </p>
                         <div className="flex gap-6 text-sm">
+                            <a href="/reflex.html" aria-label="Reflex — personal assistant" className="text-secondary/40 hover:text-secondary transition-colors">
+                                Reflex
+                            </a>
                             <Link to="/privacy" className="text-secondary/40 hover:text-secondary transition-colors">
                                 Privacy Policy
                             </Link>
